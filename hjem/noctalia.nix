@@ -209,7 +209,7 @@ in
         background_opacity = 0.75;
         colorize_icons = true;
         filter_order = [ "filter" ];
-        layer = "overlay";
+        layer = "top";
 
         filter.filter = {
           allow_permanent = true;
