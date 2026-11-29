@@ -28,7 +28,6 @@ in
         theme = spicePkgs.themes.lucid;
         enabledExtensions = with spicePkgs.extensions; [
           adblock
-          beautifulLyrics
           copyToClipboard
           fullAppDisplayMod
           keyboardShortcut
