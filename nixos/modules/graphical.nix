@@ -312,7 +312,7 @@ in
         kdePackages.breeze.qt5
         libva-utils
         mesa-demos
-        nvtop
+        nvtopPackages.full
         osc
         pavucontrol
         playerctl
