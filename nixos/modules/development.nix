@@ -65,7 +65,6 @@ in
       onefetch
       pandoc
       pkg-config
-      rustup
       sqlite
       statix
       tokei
