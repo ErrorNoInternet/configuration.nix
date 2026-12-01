@@ -52,6 +52,7 @@ in
           betterRoleContext.enable = true;
           betterSearch.enable = true;
           betterSessions.enable = true;
+          betterYouTubeEmbeds.enable = true;
           callTimer.enable = true;
           clearUrls.enable = true;
           copyEmojiMarkdown.enable = true;
@@ -72,7 +73,6 @@ in
           fixFileExtensions.enable = true;
           fixImagesQuality.enable = true;
           fixSpotifyEmbeds.enable = true;
-          fixYoutubeEmbeds.enable = true;
           followVoiceUser.enable = true;
           forceOwnerCrown.enable = true;
           gifMaker.enable = true;
@@ -160,7 +160,6 @@ in
           webKeybinds.enable = true;
           webScreenShareFixes.enable = true;
           whoReacted.enable = true;
-          youtubeAdblock.enable = true;
           zipPreview.enable = true;
           altKrispSwitch.enable = true;
           betterAudioPlayer.enable = true;
