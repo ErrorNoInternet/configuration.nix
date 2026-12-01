@@ -9,33 +9,38 @@
     let
       muslTarget = "x86_64-unknown-linux-musl";
 
+      fenix = inputs'.fenix.packages;
+
+      mkToolchain =
+        toolchain: static:
+        fenix.combine (
+          [
+            (fenix.${toolchain}.withComponents (
+              [
+                "cargo"
+                "clippy"
+                "rust-analyzer"
+                "rust-src"
+                "rustc"
+                "rustfmt"
+              ]
+              ++ lib.optionals (toolchain == "complete") [
+                "miri-preview"
+              ]
+            ))
+          ]
+          ++ lib.optionals static [
+            fenix.targets.${muslTarget}.${if toolchain == "complete" then "latest" else toolchain}.rust-std
+          ]
+        );
+
       mkShell =
         toolchain:
         {
           static ? false,
         }:
         let
-          fenix = inputs'.fenix.packages;
-          rust = fenix.combine (
-            [
-              (fenix.${toolchain}.withComponents (
-                [
-                  "cargo"
-                  "clippy"
-                  "rust-analyzer"
-                  "rust-src"
-                  "rustc"
-                  "rustfmt"
-                ]
-                ++ lib.optionals (toolchain == "complete") [
-                  "miri-preview"
-                ]
-              ))
-            ]
-            ++ lib.optionals static [
-              fenix.targets.${muslTarget}.${if toolchain == "complete" then "latest" else toolchain}.rust-std
-            ]
-          );
+          rust = mkToolchain toolchain static;
           muslCC = pkgs.pkgsCross.musl64.stdenv.cc;
           muslBinutils = pkgs.pkgsCross.musl64.binutils;
           muslHeaders = pkgs.pkgsCross.musl64.musl.dev;
@@ -89,6 +94,10 @@
         rust-static = mkShell "stable" { static = true; };
         rust-nightly = mkShell "complete" { };
         rust-nightly-static = mkShell "complete" { static = true; };
+      };
+
+      packages = {
+        rust = mkToolchain "stable" false;
       };
     };
 }

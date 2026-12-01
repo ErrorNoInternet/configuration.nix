@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  self',
   ...
 }:
 let
@@ -63,6 +64,7 @@ in
       pandoc
       pkg-config
       rustup
+      self'.packages.rust
       sqlite
       statix
       tokei
