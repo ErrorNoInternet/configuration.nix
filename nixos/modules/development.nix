@@ -40,6 +40,8 @@ in
     };
 
     environment.systemPackages = with pkgs; [
+      self'.packages.rust
+
       bear
       cargo-xwin
       cargo-zigbuild
@@ -64,7 +66,6 @@ in
       pandoc
       pkg-config
       rustup
-      self'.packages.rust
       sqlite
       statix
       tokei
