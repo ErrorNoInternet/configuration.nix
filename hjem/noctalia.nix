@@ -229,6 +229,7 @@ in
           dnd = false;
           keyboard_layout = false;
           media = false;
+          media_volume = false;
           privacy = false;
         };
       };
