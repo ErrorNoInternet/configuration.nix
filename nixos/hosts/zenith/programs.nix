@@ -107,6 +107,7 @@
     qbittorrent
     qpwgraph
     scrcpy
+    self'.packages.hecatectl
     songrec
     sqlit-tui
     stress-ng

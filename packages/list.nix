@@ -1,6 +1,7 @@
 [
   ./btrfs-map-physical
   ./gamma-control
+  ./hecatectl
   ./kanagawa-gtk-theme
   ./kitty
   ./neovim
