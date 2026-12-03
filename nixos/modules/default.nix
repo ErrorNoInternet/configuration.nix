@@ -1,5 +1,6 @@
 {
   imports = [
+    ./audio.nix
     ./borgmatic.nix
     ./ddns.nix
     ./development.nix

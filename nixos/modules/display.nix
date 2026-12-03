@@ -13,7 +13,9 @@ let
 in
 {
   options.display = {
-    enable = mkEnableOption "";
+    enable = mkEnableOption "" // {
+      default = config.graphical.enable;
+    };
   };
 
   config = mkIf cfg.enable {

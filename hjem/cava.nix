@@ -1,6 +1,6 @@
 { lib, osConfig, ... }:
 {
-  xdg.config.files = lib.mkIf osConfig.graphical.enable {
+  xdg.config.files = lib.mkIf osConfig.audio.enable {
     "cava/config".text = lib.generators.toINI { } {
       color.theme = "colors";
     };

@@ -15,7 +15,9 @@ let
 in
 {
   options.fonts = {
-    enable = mkEnableOption "";
+    enable = mkEnableOption "" // {
+      default = config.graphical.enable;
+    };
 
     preferredPackage = mkOption {
       default = pkgs.nerd-fonts.iosevka;
