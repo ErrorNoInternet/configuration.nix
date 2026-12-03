@@ -48,6 +48,11 @@ in
     security.pam.services.ly.enableGnomeKeyring = true;
 
     services = {
+      scx-loader = {
+        enable = true;
+        config.default_sched = "scx_bpfland";
+      };
+
       displayManager.ly = {
         enable = true;
 
