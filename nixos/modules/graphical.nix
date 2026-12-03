@@ -32,6 +32,8 @@ in
     fonts.enable = true;
     display.enable = true;
 
+    hardware.block.defaultScheduler = "adios";
+
     nix = {
       daemonCPUSchedPolicy = "idle";
       daemonIOSchedClass = "idle";
