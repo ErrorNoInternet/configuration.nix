@@ -35,6 +35,7 @@ in
     nix = {
       daemonCPUSchedPolicy = "idle";
       daemonIOSchedClass = "idle";
+      settings.max-jobs = 8;
     };
 
     xdg.mime.defaultApplications = {
