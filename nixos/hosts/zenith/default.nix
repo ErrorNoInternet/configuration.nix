@@ -8,7 +8,10 @@
     ./usbguard.nix
   ];
 
-  substituters.caches.fenix.enable = true;
+  substituters.caches = {
+    fenix.enable = true;
+    nixos-cuda.enable = true;
+  };
 
   kernel = {
     cachyos = {
