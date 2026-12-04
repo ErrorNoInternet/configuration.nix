@@ -31,10 +31,11 @@ in
   config = mkIf cfg.enable {
     hardware.block.defaultScheduler = "adios";
 
+    systemd.services.nix-daemon.serviceConfig.CPUQuota = "1600%";
+
     nix = {
       daemonCPUSchedPolicy = "idle";
       daemonIOSchedClass = "idle";
-      settings.max-jobs = 8;
     };
 
     xdg.mime.defaultApplications = {
