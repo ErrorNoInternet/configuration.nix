@@ -83,6 +83,7 @@ in
     croc
     delta
     difftastic
+    dix
     dmidecode
     dnsutils
     doggo
@@ -133,7 +134,6 @@ in
     nmap
     npins
     nurl
-    nvd
     nvme-cli
     openssl
     parted
