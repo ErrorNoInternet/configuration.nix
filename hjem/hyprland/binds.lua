@@ -89,7 +89,12 @@ local move_offsets = {
     { key = "l", x = 40, y = 0 },
 }
 for _, offset in ipairs(move_offsets) do
-    bind({ mod, "ALT" }, offset.key, hl.dsp.window.move({ x = offset.x, y = offset.y, relative = true }), { repeating = true })
+    bind(
+        { mod, "ALT" },
+        offset.key,
+        hl.dsp.window.move({ x = offset.x, y = offset.y, relative = true }),
+        { repeating = true }
+    )
 end
 
 local function cycle(dir)
@@ -113,8 +118,12 @@ local function cycle(dir)
     hl.dispatch(hl.dsp.focus({ workspace = tostring(ids[(i + math.min(dir, 0)) % #ids + 1]) }))
 end
 
-bind({ mod }, "mouse_down", function() cycle(1) end)
-bind({ mod }, "mouse_up", function() cycle(-1) end)
+bind({ mod }, "mouse_down", function()
+    cycle(1)
+end)
+bind({ mod }, "mouse_up", function()
+    cycle(-1)
+end)
 bind({ mod, "CTRL" }, "mouse_down", hl.dsp.focus({ workspace = "r+1" }))
 bind({ mod, "CTRL" }, "mouse_up", hl.dsp.focus({ workspace = "r-1" }))
 bind({ mod, "CTRL", "SHIFT" }, "mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
@@ -173,9 +182,24 @@ bind({}, "XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { lo
 bind({}, "XF86AudioStop", hl.dsp.exec_cmd("playerctl pause"), { locked = true })
 bind({ mod, "SHIFT" }, "m", hl.dsp.exec_cmd("noctalia msg mic-mute"))
 
-bind({}, "XF86KbdBrightnessDown", hl.dsp.exec_cmd("noctalia msg keyboard-backlight-down"), { locked = true, repeating = true })
-bind({}, "XF86KbdBrightnessUp", hl.dsp.exec_cmd("noctalia msg keyboard-backlight-up"), { locked = true, repeating = true })
-bind({}, "XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down 1"), { locked = true, repeating = true })
+bind(
+    {},
+    "XF86KbdBrightnessDown",
+    hl.dsp.exec_cmd("noctalia msg keyboard-backlight-down"),
+    { locked = true, repeating = true }
+)
+bind(
+    {},
+    "XF86KbdBrightnessUp",
+    hl.dsp.exec_cmd("noctalia msg keyboard-backlight-up"),
+    { locked = true, repeating = true }
+)
+bind(
+    {},
+    "XF86MonBrightnessDown",
+    hl.dsp.exec_cmd("noctalia msg brightness-down 1"),
+    { locked = true, repeating = true }
+)
 bind({}, "XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up 1"), { locked = true, repeating = true })
 
 bind({ mod, "CTRL", "SHIFT" }, "escape", hl.dsp.submap("clean"))
@@ -196,7 +220,12 @@ hl.define_submap("resize", function()
         { key = "j", x = 0, y = 40 },
     }
     for _, offset in ipairs(resize_offsets) do
-        bind({}, offset.key, hl.dsp.window.resize({ x = offset.x, y = offset.y, relative = true }), { repeating = true })
+        bind(
+            {},
+            offset.key,
+            hl.dsp.window.resize({ x = offset.x, y = offset.y, relative = true }),
+            { repeating = true }
+        )
     end
 
     local move_offsets = {
@@ -210,7 +239,12 @@ hl.define_submap("resize", function()
         { mods = { "ALT" }, key = "l", x = 40, y = 0 },
     }
     for _, offset in ipairs(move_offsets) do
-        bind(offset.mods, offset.key, hl.dsp.window.move({ x = offset.x, y = offset.y, relative = true }), { repeating = true })
+        bind(
+            offset.mods,
+            offset.key,
+            hl.dsp.window.move({ x = offset.x, y = offset.y, relative = true }),
+            { repeating = true }
+        )
     end
 
     bind({}, "escape", hl.dsp.submap("reset"))
