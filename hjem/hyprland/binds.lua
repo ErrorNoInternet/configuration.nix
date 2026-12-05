@@ -58,7 +58,7 @@ bind({ mod }, "right", hl.dsp.focus({ direction = "right" }))
 bind({ mod }, "up", hl.dsp.focus({ direction = "up" }))
 
 bind({ mod }, "F", hl.dsp.window.fullscreen({ mode = "maximized" }))
-bind({ mod }, "Q", hl.dsp.window.close())
+bind({ mod, "SHIFT" }, "Q", hl.dsp.window.close())
 bind({ mod }, "T", hl.dsp.group.toggle())
 bind({ mod }, "X", hl.dsp.window.float({ action = "toggle" }))
 bind({ mod }, "Z", hl.dsp.layout("togglesplit"))
