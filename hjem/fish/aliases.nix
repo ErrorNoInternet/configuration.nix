@@ -3,7 +3,6 @@
   rum.programs.fish = {
     aliases = {
       batp = "bat -pp";
-      C = "claude";
       fd = "LS_COLORS=1 command fd";
       gcal = "gcal -H '\\x1b[34m:\\x1b[0m:\\x1b[32m:\\x1b[0m'";
       grep = "grep --color";

@@ -2,6 +2,7 @@
   imports = [
     ./cargo.nix
     ./chezmoi.nix
+    ./claude.nix
     ./desktop.nix
     ./distrobox.nix
     ./dnf.nix
