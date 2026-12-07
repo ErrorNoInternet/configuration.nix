@@ -6,6 +6,7 @@
       Cl = "claude plugin list";
       Cm = "claude --model";
       Cr = "claude -r";
+      Crc = "claude rc";
     };
 
     config = /* fish */ ''
