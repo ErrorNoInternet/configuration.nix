@@ -103,9 +103,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "04985d12842b06bdb3ad5f1b3d7abc631059b7f5",
-      "url": "https://github.com/dangooddd/kanagawa.yazi/archive/04985d12842b06bdb3ad5f1b3d7abc631059b7f5.tar.gz",
-      "hash": "sha256-Yz0zRVzmgbrk0m7OkItxIK6W0WkPze/t09pWFgziNrw="
+      "revision": "cd5d4374f04e77a49587784b2c779a641ed585f9",
+      "url": "https://github.com/dangooddd/kanagawa.yazi/archive/cd5d4374f04e77a49587784b2c779a641ed585f9.tar.gz",
+      "hash": "sha256-nUVAKX2YoBa+gCuMG6uNGA+Pfwq0PJHoQcj9P/xz24I="
     },
     "osandov-linux": {
       "type": "Git",
@@ -163,10 +163,10 @@
       "version_upper_bound": "0.58",
       "release_prefix": null,
       "submodules": false,
-      "version": "v0.57.0",
-      "revision": "23f9b1125c0a8c17d473bd4e3dab128f9b9d90a4",
-      "url": "https://api.github.com/repos/zjeffer/split-monitor-workspaces/tarball/refs/tags/v0.57.0",
-      "hash": "sha256-lup85KjDGFXFbaUGaFp2JxhhMKr32iE/pXOqIkht6Cw="
+      "version": "v0.57.2",
+      "revision": "5fd2f066d12e727365535bb13beec78f8dbe4157",
+      "url": "https://api.github.com/repos/zjeffer/split-monitor-workspaces/tarball/refs/tags/v0.57.2",
+      "hash": "sha256-fy4pK/cuzazLOGdHR/597Yvik+2xbO/O6hehWtbd65k="
     },
     "sunshine": {
       "type": "GitRelease",
@@ -179,10 +179,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v2026.1112.40957",
-      "revision": "844af6927c276efb1fba670e1868483930684298",
+      "version": "v2026.1206.211850",
+      "revision": "4126fbef620ea656c08acc30f2e9b6158873756f",
       "url": null,
-      "hash": "sha256-MvGmYvrd12BLVgqvxBruIROdUqPyD+eGLNJDXuiWRbI="
+      "hash": "sha256-VTzCVv7OIvc222UUqbZSTB6aPFpXiUnGrXxG6NUJMl0="
     },
     "tide-item-jj": {
       "type": "Git",
@@ -193,9 +193,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "2eff634fc27d3591f6580d3a9d40055ad3852276",
-      "url": "https://github.com/lucasadelino/tide-item-jj/archive/2eff634fc27d3591f6580d3a9d40055ad3852276.tar.gz",
-      "hash": "sha256-E14NGa1NsRaHoL1s3sW7DSpVb0epCZd6zwiAhnXjZqg="
+      "revision": "5efc6fff0eecaef1a3c36299278c90177e1a8050",
+      "url": "https://github.com/lucasadelino/tide-item-jj/archive/5efc6fff0eecaef1a3c36299278c90177e1a8050.tar.gz",
+      "hash": "sha256-TBHvNuhd6Zj1OA6lBNv6Jhv3+SC92iBmDrxIqrxlBDQ="
     },
     "tmux": {
       "type": "Git",
@@ -206,9 +206,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "31c28422be0591189fb71670a78d283751294fcd",
-      "url": "https://github.com/tmux/tmux/archive/31c28422be0591189fb71670a78d283751294fcd.tar.gz",
-      "hash": "sha256-zFFZoDu3q3kPYXIh+ylOtXpyYj7BIHBwXfU/t/p/VK0="
+      "revision": "ad13dba9dc5854290fb84954c37d01bd35a31312",
+      "url": "https://github.com/tmux/tmux/archive/ad13dba9dc5854290fb84954c37d01bd35a31312.tar.gz",
+      "hash": "sha256-4DvRRKkiSL7GAxqb3z8zwaxQLQmwTBVA8hIHWgGIlKc="
     },
     "tmux-pane-focus": {
       "type": "Git",
@@ -232,9 +232,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "271f095fd38bf509694dbab5ab28dab1480340f4",
-      "url": "https://github.com/ErrorNoInternet/vimiv-qt/archive/271f095fd38bf509694dbab5ab28dab1480340f4.tar.gz",
-      "hash": "sha256-5RDXPokKN2bLYWKRGAVlBltQE2wAfIiOPCyNLy1RW0w="
+      "revision": "9f7c5128d612b41d7883af8a52ba5f765335c7ea",
+      "url": "https://github.com/ErrorNoInternet/vimiv-qt/archive/9f7c5128d612b41d7883af8a52ba5f765335c7ea.tar.gz",
+      "hash": "sha256-kyQ8bLoJFmKP/a8jBJRWKaHJ8VAGbMMlzJ2kz7267y4="
     },
     "wlr-clients": {
       "type": "Git",
