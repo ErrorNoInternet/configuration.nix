@@ -24,7 +24,7 @@ pkgs.sunshine.overrideAttrs (old: {
     npmDeps = pkgs.fetchNpmDeps {
       src = self.pins.sunshine;
       name = oldUi.npmDeps.name;
-      hash = "sha256-cRSN3Oq7wu75ceQPw+X6sL81loAZjvdX4W6RkuWLg7Q=";
+      hash = "sha256-RupsHPCx8k65NQyew2xnU7abygeyCTzuelBdQvw07As=";
     };
   });
 })
