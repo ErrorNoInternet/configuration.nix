@@ -80,6 +80,7 @@
     android-mic
     android-studio
     android-tools
+    chromium
     claude-code
     codex
     concord-tui
