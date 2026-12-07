@@ -1,8 +1,7 @@
 {
   rum.programs.fish = {
-    aliases.C = "claude";
-
     abbrs = {
+      C = "claude";
       Cl = "claude plugin list";
       Cm = "claude --model";
       Cr = "claude -r";
