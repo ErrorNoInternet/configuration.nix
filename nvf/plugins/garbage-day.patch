@@ -1,0 +1,40 @@
+diff --git a/lua/garbage-day/utils.lua b/lua/garbage-day/utils.lua
+--- a/lua/garbage-day/utils.lua
++++ b/lua/garbage-day/utils.lua
+@@ -1,5 +1,7 @@
+ local M = {}
+ 
++local stopped_clients = {}
++
+ 
+ -- CORE UTILS
+ -- ----------------------------------------------------------------------------
+@@ -13,8 +15,8 @@
+ 
+     -- Stop lsp client
+     if not is_lsp_client_excluded then
+-      client.stop()
+-      client.rpc.terminate()
++      stopped_clients[client.name] = true
++      client:stop(true)
+     end
+   end
+ end
+@@ -33,14 +35,15 @@
+   timer_callback = vim.schedule_wrap(function()
+     -- Check if the desired number of retries has been met
+     if elapsed_retries >= total_retries then
++      stopped_clients = {}
+       timer:stop()
+       timer:close()
+       return
+     end
+ 
+     -- Start LSP
+-    for _, client in pairs(vim.lsp.get_clients({ bufnr = 0 })) do
+-      vim.lsp.enable(client.name)
++    for name in pairs(stopped_clients) do
++      vim.lsp.enable(name)
+     end
+ 
+     -- Start null-ls

@@ -12,6 +12,7 @@ in
     package = pkgs.vimUtils.buildVimPlugin {
       name = "garbage-day-nvim";
       src = pins."garbage-day.nvim";
+      patches = [ ./garbage-day.patch ];
     };
 
     setup =
