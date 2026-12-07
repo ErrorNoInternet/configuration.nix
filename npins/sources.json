@@ -179,10 +179,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v2026.1206.211850",
-      "revision": "4126fbef620ea656c08acc30f2e9b6158873756f",
+      "version": "v2026.1112.40957",
+      "revision": "844af6927c276efb1fba670e1868483930684298",
       "url": null,
-      "hash": "sha256-VTzCVv7OIvc222UUqbZSTB6aPFpXiUnGrXxG6NUJMl0="
+      "hash": "sha256-MvGmYvrd12BLVgqvxBruIROdUqPyD+eGLNJDXuiWRbI="
     },
     "tide-item-jj": {
       "type": "Git",
