@@ -36,7 +36,7 @@ let
 in
 {
   files.".ssh/config".text = ''
-    AddKeysToAgent 1d
+    AddKeysToAgent 3d
     Compression yes
   ''
   +

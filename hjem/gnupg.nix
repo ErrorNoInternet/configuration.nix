@@ -26,8 +26,8 @@
 
     ".gnupg/gpg-agent.conf".text = ''
       grab
-      default-cache-ttl 86400
-      max-cache-ttl 86400
+      default-cache-ttl 259200
+      max-cache-ttl 259200
       pinentry-program ${pkgs.pinentry-curses}/bin/pinentry-curses
     '';
   };
