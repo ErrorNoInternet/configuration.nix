@@ -53,6 +53,7 @@ in
       gdb
       gh
       git-graph
+      glow
       go
       graphviz
       hyperfine
