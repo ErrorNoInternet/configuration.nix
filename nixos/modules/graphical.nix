@@ -39,8 +39,11 @@ in
     };
 
     xdg.mime.defaultApplications = {
-      "application/pdf" = "org.mozilla.firefox.desktop";
+      "application/pdf" = "firefox.desktop";
       "image/*" = "vimiv.desktop";
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
       "x-scheme-handler/mailto" = "aerc.desktop";
     };
 
