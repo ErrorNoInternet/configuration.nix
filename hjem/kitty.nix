@@ -32,9 +32,11 @@
           (symbolMap osConfig.fonts.preferredName [
             "25A0"
             "25A6"
+            "25D0"
             "25E7"
             "26DD"
             "26F6"
+            "273B"
           ])
         ];
 
