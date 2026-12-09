@@ -150,6 +150,7 @@ in
     python3
     python3.pkgs.bpython
     python3.pkgs.btrfs
+    rclone
     ripgrep
     s-tui
     screen
