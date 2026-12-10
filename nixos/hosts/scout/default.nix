@@ -19,7 +19,5 @@
     DNSSEC = false;
   };
 
-  ddns.enable = true;
-
   time.timeZone = "America/New_York";
 }

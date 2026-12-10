@@ -16,7 +16,10 @@ in
     }
   ];
 
-  age.secrets.ntfy.file = "${self}/agenix/ntfy.age";
+  age.secrets = {
+    ddns.file = "${self}/agenix/ddns.age";
+    ntfy.file = "${self}/agenix/ntfy.age";
+  };
 
   security.acme = {
     acceptTerms = true;
