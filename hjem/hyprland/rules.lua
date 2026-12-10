@@ -38,6 +38,7 @@ local layer_rule_sets = {
     { match = { namespace = "hyprpicker" }, rules = { no_anim = true } },
     { match = { namespace = "selection" }, rules = { no_anim = true } },
     { match = { namespace = "noctalia-screenshot-region" }, rules = { animation = "fade" } },
+    { match = { namespace = "noctalia-color-picker" }, rules = { animation = "fade" } },
     { match = { namespace = "noctalia-bar-default" }, rules = { blur = true, ignore_alpha = 0.7 } },
     { match = { namespace = "noctalia-attached-panel" }, rules = { blur = true, ignore_alpha = 0.7 } },
 }
