@@ -20,10 +20,6 @@
   };
 
   ddns.enable = true;
-  fail2ban.enable = true;
-  networking.firewall.enable = true;
-  upnp.enable = true;
-  wireguard.server.enable = true;
 
   time.timeZone = "America/New_York";
 }

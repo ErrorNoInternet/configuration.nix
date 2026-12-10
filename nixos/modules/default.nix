@@ -2,6 +2,7 @@
   imports = [
     ./audio.nix
     ./borgmatic.nix
+    ./container.nix
     ./ddns.nix
     ./development.nix
     ./display.nix

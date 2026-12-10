@@ -104,15 +104,17 @@ in
     ++ optionals (!config.zswap.enable) [ "zswap.enabled=0" ];
 
     binfmt = {
-      emulatedSystems = mkIf pkgs.stdenv.hostPlatform.isx86 [ "aarch64-linux" ];
+      emulatedSystems = mkIf (pkgs.stdenv.hostPlatform.isx86 && !config.boot.isContainer) [
+        "aarch64-linux"
+      ];
       preferStaticEmulators = true;
     };
 
-    supportedFilesystems = [ "nfs" ];
+    supportedFilesystems = mkIf (!config.boot.isContainer) [ "nfs" ];
   };
 
   networking = {
-    networkmanager.enable = true;
+    networkmanager.enable = mkDefault true;
 
     firewall = {
       enable = mkDefault false;
@@ -133,12 +135,12 @@ in
     };
 
     nscd.enable = false;
-    ntpd-rs.enable = true;
+    ntpd-rs.enable = mkDefault true;
     openssh.enable = lib.mkDefault true;
-    power-profiles-daemon.enable = true;
+    power-profiles-daemon.enable = mkDefault true;
   };
 
-  virtualisation.podman.enable = true;
+  virtualisation.podman.enable = mkDefault true;
 
   systemd.coredump.settings.Coredump = {
     ExternalSizeMax = "1G";

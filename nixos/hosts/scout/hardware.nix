@@ -1,6 +1,5 @@
 {
-  rpi.enable = true;
-  wifi.enable = true;
+  container.enable = true;
 
   hardware.bluetooth.enable = false;
   services.blueman.enable = false;

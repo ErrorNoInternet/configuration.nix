@@ -63,7 +63,9 @@
     };
   };
 
-  fileSystems."/persist".neededForBoot = true;
+  fileSystems = lib.mkIf (!config.boot.isContainer) {
+    "/persist".neededForBoot = true;
+  };
 
   services.openssh.hostKeys =
     let
