@@ -26,6 +26,8 @@
 
   libvirt.enable = true;
 
+  ddns.enable = true;
+
   services.resolved.settings.Resolve.DNSOverTLS = false;
 
   time.timeZone = "America/New_York";
