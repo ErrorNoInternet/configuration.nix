@@ -52,6 +52,7 @@ in
           betterRoleContext.enable = true;
           betterSearch.enable = true;
           betterSessions.enable = true;
+          betterTimeMention.enable = true;
           betterYouTubeEmbeds.enable = true;
           callTimer.enable = true;
           clearUrls.enable = true;
@@ -105,6 +106,7 @@ in
             userList = "372809091208445953,419880181101232129";
             shouldPingListed = false;
           };
+          openInMpv.enable = true;
           permissionsViewer.enable = true;
           petpet.enable = true;
           pinDms.enable = true;
