@@ -92,7 +92,7 @@
     iamb
     imhex
     inputs'.serein.packages.default
-    jetbrains.idea
+    intellij-idea
     libreoffice-stable
     llama-cpp-cuda
     localsend
