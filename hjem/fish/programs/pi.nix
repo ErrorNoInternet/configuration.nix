@@ -1,6 +1,7 @@
 {
   rum.programs.fish = {
     abbrs = {
+      P = "pi";
       pie = "pi -e";
       pil = "pi list";
       pim = "pi --model";
@@ -8,6 +9,7 @@
       pinm = "pi --no-session --model";
       pir = "pi -r";
       piu = "pi update --extensions";
+      Pr = "pi -r";
     };
 
     config = /* fish */ ''
