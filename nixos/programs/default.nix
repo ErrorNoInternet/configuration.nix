@@ -70,9 +70,11 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    (lib.lowPrio gcc)
     _7zz
     atuin
     bat
+    bc
     binsort
     btdu
     bubblewrap
@@ -100,7 +102,6 @@ in
     file
     fuse-archive
     gcal
-    (lib.lowPrio gcc)
     gnumake
     gnupg
     hdparm
