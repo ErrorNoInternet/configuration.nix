@@ -100,7 +100,7 @@ in
     file
     fuse-archive
     gcal
-    gcc
+    (lib.lowPrio gcc)
     gnumake
     gnupg
     hdparm
