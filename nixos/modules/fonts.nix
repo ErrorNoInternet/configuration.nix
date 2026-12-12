@@ -20,12 +20,12 @@ in
     };
 
     preferredPackage = mkOption {
-      default = pkgs.nerd-fonts.iosevka;
+      default = pkgs.nerd-fonts.iosevka-term;
       type = types.package;
     };
 
     preferredName = mkOption {
-      default = "Iosevka Nerd Font";
+      default = "IosevkaTerm Nerd Font";
       type = types.str;
     };
 
