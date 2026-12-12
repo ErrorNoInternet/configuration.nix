@@ -6,6 +6,9 @@
 }:
 let
   cfg = config.audio;
+  adapter = "Generic_AB13X_USB_Audio_20210726905926-00";
+  card = "alsa_card.usb-${adapter}";
+  sink = "alsa_output.usb-${adapter}.analog-stereo";
   inherit (lib)
     mkEnableOption
     mkIf
@@ -43,7 +46,7 @@ in
                   "filter.smart" = true;
                   "filter.smart.name" = "ab13x_eq";
                   "filter.smart.target" = {
-                    "node.name" = "alsa_output.usb-Generic_AB13X_USB_Audio_20210726905926-00.analog-stereo";
+                    "node.name" = sink;
                   };
                   "media.class" = "Audio/Sink";
                   "node.name" = "ab13x_eq";
@@ -51,38 +54,26 @@ in
                 "filter.graph" = {
                   links = [
                     {
-                      input = "sub:In";
+                      input = "sub_boost:In";
                       output = "preamp:Out";
                     }
                     {
-                      input = "bass:In";
-                      output = "sub:Out";
+                      input = "low_shelf:In";
+                      output = "sub_boost:Out";
                     }
                     {
-                      input = "box:In";
-                      output = "bass:Out";
+                      input = "presence_cut:In";
+                      output = "low_shelf:Out";
                     }
                     {
-                      input = "body:In";
-                      output = "box:Out";
-                    }
-                    {
-                      input = "presence:In";
-                      output = "body:Out";
-                    }
-                    {
-                      input = "sparkle:In";
-                      output = "presence:Out";
-                    }
-                    {
-                      input = "air:In";
-                      output = "sparkle:Out";
+                      input = "high_shelf:In";
+                      output = "presence_cut:Out";
                     }
                   ];
                   nodes = [
                     {
                       control = {
-                        "Mult" = 0.55;
+                        "Mult" = 0.65;
                       };
                       label = "linear";
                       name = "preamp";
@@ -90,72 +81,42 @@ in
                     }
                     {
                       control = {
-                        "Freq" = 40.0;
-                        "Gain" = 0.5;
-                        "Q" = 0.8;
+                        "Freq" = 55.0;
+                        "Gain" = 6.0;
+                        "Q" = 0.6;
                       };
                       label = "bq_peaking";
-                      name = "sub";
+                      name = "sub_boost";
                       type = "builtin";
                     }
                     {
                       control = {
-                        "Freq" = 105.0;
-                        "Gain" = 5.5;
+                        "Freq" = 600.0;
+                        "Gain" = -10.0;
                         "Q" = 0.7;
                       };
                       label = "bq_lowshelf";
-                      name = "bass";
+                      name = "low_shelf";
                       type = "builtin";
                     }
                     {
                       control = {
-                        "Freq" = 400.0;
-                        "Gain" = -3.5;
+                        "Freq" = 3500.0;
+                        "Gain" = -2.0;
                         "Q" = 1.0;
                       };
                       label = "bq_peaking";
-                      name = "box";
-                      type = "builtin";
-                    }
-                    {
-                      control = {
-                        "Freq" = 1700.0;
-                        "Gain" = 3.0;
-                        "Q" = 1.2;
-                      };
-                      label = "bq_peaking";
-                      name = "body";
-                      type = "builtin";
-                    }
-                    {
-                      control = {
-                        "Freq" = 3200.0;
-                        "Gain" = 4.0;
-                        "Q" = 1.0;
-                      };
-                      label = "bq_peaking";
-                      name = "presence";
-                      type = "builtin";
-                    }
-                    {
-                      control = {
-                        "Freq" = 6500.0;
-                        "Gain" = 3.0;
-                        "Q" = 1.2;
-                      };
-                      label = "bq_peaking";
-                      name = "sparkle";
+                      name = "presence_cut";
                       type = "builtin";
                     }
                     {
                       control = {
                         "Freq" = 10000.0;
-                        "Gain" = 2.5;
+                        "Gain" = 10.0;
                         "Q" = 0.7;
                       };
                       label = "bq_highshelf";
-                      name = "air";
+                      name = "high_shelf";
                       type = "builtin";
                     }
                   ];
@@ -171,6 +132,20 @@ in
             }
           ];
         };
+
+        wireplumber.extraConfig."99-ab13x-headset"."monitor.alsa.rules" = [
+          {
+            actions.update-props."api.alsa.soft-mixer" = true;
+            matches = [ { "device.name" = card; } ];
+          }
+          {
+            actions.update-props = {
+              "dither.method" = "wannamaker3";
+              "dither.noise" = 1;
+            };
+            matches = [ { "node.name" = sink; } ];
+          }
+        ];
       };
 
       udev.extraRules = ''
@@ -181,17 +156,6 @@ in
     };
 
     environment = {
-      etc."xdg/wireplumber/wireplumber.conf.d/99-ab13x-headset.conf".text = ''
-        monitor.alsa.rules = [
-          {
-            matches = [
-              { device.name = "alsa_card.usb-Generic_AB13X_USB_Audio_20210726905926-00" }
-            ]
-            actions = { update-props = { api.alsa.soft-mixer = true } }
-          }
-        ]
-      '';
-
       systemPackages = with pkgs; [
         alsa-utils
         cava
