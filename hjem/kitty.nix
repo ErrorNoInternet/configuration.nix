@@ -17,6 +17,7 @@
         box_drawing_scale = "0.001, 0.75, 1, 1.5";
         font_family = osConfig.fonts.preferredName;
         font_size = osConfig.fonts.preferredSize;
+        symbol_map = [ "U+25EF Unifont" ];
 
         background_opacity = 0.8;
         confirm_os_window_close = 0;
