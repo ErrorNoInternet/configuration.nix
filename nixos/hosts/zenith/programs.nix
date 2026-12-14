@@ -91,6 +91,7 @@
     gimp3-with-plugins
     iamb
     imhex
+    inputs'.pi.packages.default
     inputs'.serein.packages.default
     intellij-idea
     libreoffice-stable
@@ -104,7 +105,6 @@
     obsidian
     opencode
     oxipng
-    pi-coding-agent
     qbittorrent
     qpwgraph
     scrcpy
