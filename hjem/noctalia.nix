@@ -209,6 +209,7 @@ in
         background_opacity = 0.75;
         colorize_icons = true;
         filter_order = [ "filter" ];
+        keep_dismissed_in_history = false;
         layer = "top";
 
         filter.filter = {
