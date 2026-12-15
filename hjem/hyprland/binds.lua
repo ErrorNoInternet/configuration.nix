@@ -1,4 +1,5 @@
 local mod = "SUPER"
+local terminal = "kitty -1"
 
 local smw = require("plugins.split-monitor-workspaces")
 
@@ -47,8 +48,8 @@ bind({ mod, "SHIFT" }, "A", hl.dsp.exec_cmd("scratchpad"))
 bind({ mod, "SHIFT" }, "E", hl.dsp.window.move({ workspace = "special:inbox" }))
 bind({ mod, "SHIFT" }, "W", hl.dsp.window.move({ workspace = "special:communication" }))
 
-bind({ mod }, "RETURN", hl.dsp.exec_cmd("kitty"))
-bind({ mod, "SHIFT" }, "RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true }))
+bind({ mod }, "RETURN", hl.dsp.exec_cmd(terminal))
+bind({ mod, "SHIFT" }, "RETURN", hl.dsp.exec_cmd(terminal, { float = true, center = true }))
 bind({ mod }, "code:51", hl.dsp.exec_cmd("firefox"))
 bind({ mod, "SHIFT" }, "code:51", hl.dsp.exec_cmd("firefox", { float = true, center = true }))
 
@@ -155,14 +156,14 @@ bind({}, "XF86Calculator", hl.dsp.exec_cmd("qalculate-gtk"), { locked = true })
 
 local float_center = { float = true, center = true }
 local monitor_binds = {
-    { key = "XF86Favorites", cmd = "kitty btop" },
-    { key = "XF86Launch1", cmd = "kitty btop" },
-    { mods = { "CTRL" }, key = "XF86Favorites", cmd = "kitty nvtop" },
-    { mods = { "CTRL" }, key = "XF86Launch1", cmd = "kitty nvtop" },
-    { mods = { "CTRL", "SHIFT" }, key = "XF86Favorites", cmd = "kitty nvtop", rules = float_center },
-    { mods = { "CTRL", "SHIFT" }, key = "XF86Launch1", cmd = "kitty nvtop", rules = float_center },
-    { mods = { "SHIFT" }, key = "XF86Favorites", cmd = "kitty btop", rules = float_center },
-    { mods = { "SHIFT" }, key = "XF86Launch1", cmd = "kitty btop", rules = float_center },
+    { key = "XF86Favorites", cmd = terminal .. " btop" },
+    { key = "XF86Launch1", cmd = terminal .. " btop" },
+    { mods = { "CTRL" }, key = "XF86Favorites", cmd = terminal .. " nvtop" },
+    { mods = { "CTRL" }, key = "XF86Launch1", cmd = terminal .. " nvtop" },
+    { mods = { "CTRL", "SHIFT" }, key = "XF86Favorites", cmd = terminal .. " nvtop", rules = float_center },
+    { mods = { "CTRL", "SHIFT" }, key = "XF86Launch1", cmd = terminal .. " nvtop", rules = float_center },
+    { mods = { "SHIFT" }, key = "XF86Favorites", cmd = terminal .. " btop", rules = float_center },
+    { mods = { "SHIFT" }, key = "XF86Launch1", cmd = terminal .. " btop", rules = float_center },
 }
 for _, b in ipairs(monitor_binds) do
     bind(b.mods or {}, b.key, hl.dsp.exec_cmd(b.cmd, b.rules), { locked = true })
