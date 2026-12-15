@@ -120,6 +120,19 @@
       "url": "https://github.com/osandov/osandov-linux/archive/a1afe7c9a100d85b9fd68c97fbe348cfa67e43eb.tar.gz",
       "hash": "sha256-ipuHSSLstCqyrlKVGsSwqXQX9zp+H2+COUb0kHHNBb8="
     },
+    "pagein": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ColinIanKing",
+        "repo": "pagein"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "019c3030e702fe7d4c45479663486ccad2b1b6af",
+      "url": "https://github.com/ColinIanKing/pagein/archive/019c3030e702fe7d4c45479663486ccad2b1b6af.tar.gz",
+      "hash": "sha256-+rT+up8b8oEpj2KmJUIJ0BW8bRonmnPSzH7HRd/M2Jk="
+    },
     "scripts.irssi.org": {
       "type": "Git",
       "repository": {

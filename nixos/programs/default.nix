@@ -157,6 +157,7 @@ in
     s-tui
     screen
     self'.packages.btrfs-map-physical
+    self'.packages.pagein
     self'.packages.tmux
     smartmontools
     smem

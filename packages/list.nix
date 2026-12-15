@@ -5,6 +5,7 @@
   ./kanagawa-gtk-theme
   ./kitty
   ./neovim
+  ./pagein
   ./savehw
   ./scratchpad
   ./sunshine
