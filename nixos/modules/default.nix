@@ -15,6 +15,7 @@
     ./kernel.nix
     ./kmscon.nix
     ./libvirt.nix
+    ./niri.nix
     ./rpi.nix
     ./snapper.nix
     ./spicetify.nix

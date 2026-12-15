@@ -75,7 +75,7 @@ let
       ++ mapAttrsToList (key: value: "${key} = ${luaValue value}") monitor.extra;
     in
     "hl.monitor({ ${concatStringsSep ", " fields} })"
-  ) osConfig.hyprland.monitors;
+  ) osConfig.graphical.monitors;
 in
 {
   rum.desktops.hyprland.enable = osConfig.hyprland.enable;

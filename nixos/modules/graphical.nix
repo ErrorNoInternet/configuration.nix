@@ -2,6 +2,8 @@
   config,
   lib,
   pkgs,
+  self',
+  self,
   ...
 }:
 let
@@ -16,6 +18,70 @@ in
 {
   options.graphical = {
     enable = mkEnableOption "";
+
+    gtkTheme = mkOption {
+      default =
+        with pkgs;
+        if config.scheme.slug == "kanagawa" then
+          {
+            packages = [
+              colloid-icon-theme
+              self'.packages.kanagawa-gtk-theme
+            ];
+            iconName = "Colloid-Dark";
+            name = "Kanagawa-Dark";
+          }
+        else if config.scheme.slug == "nord" then
+          {
+            packages = [
+              (colloid-gtk-theme.override { tweaks = [ "nord" ]; })
+              (colloid-icon-theme.override { schemeVariants = [ "nord" ]; })
+            ];
+            iconName = "Colloid-Dark-Nord";
+            name = "Colloid-Dark-Nord";
+          }
+        else
+          {
+            packages = [
+              colloid-gtk-theme
+              colloid-icon-theme
+            ];
+            iconName = "Colloid-Dark";
+            name = "Colloid-Dark";
+          };
+      type = types.attrs;
+    };
+
+    monitors = mkOption {
+      default = [ ];
+      type = types.listOf (
+        types.submodule {
+          options = {
+            output = mkOption { type = types.str; };
+
+            mode = mkOption {
+              type = types.str;
+              default = "preferred";
+            };
+
+            position = mkOption {
+              type = types.str;
+              default = "auto";
+            };
+
+            scale = mkOption {
+              type = types.raw;
+              default = 1;
+            };
+
+            extra = mkOption {
+              type = types.attrsOf types.raw;
+              default = { };
+            };
+          };
+        }
+      );
+    };
 
     repeatDelay = mkOption {
       default = 200;
@@ -124,6 +190,7 @@ in
       discord.enable = true;
       firefox.enable = true;
       gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
+      gpu-screen-recorder.enable = true;
       kdeconnect.enable = true;
       nix-ld.libraries = [ pkgs.libglvnd ];
     };
@@ -144,26 +211,42 @@ in
       };
 
       systemPackages = with pkgs; [
+        (vimiv-qt.overrideAttrs (_: {
+          src = self.pins.vimiv-qt;
+        }))
+
         bibata-cursors
         exiftool
         ffmpeg-full
         glib
         gparted
+        gpu-screen-recorder-gtk
         grim
+        hyprpicker
         intel-gpu-tools
         kdePackages.breeze
         kdePackages.breeze.qt5
+        kdePackages.kimageformats
+        libnotify
         libva-utils
         mesa-demos
         nvtop
         osc
         qalculate-gtk
+        qt5.qtgraphicaleffects
+        qt5.qtimageformats
+        qt6.qt5compat
+        qt6.qtimageformats
+        quickshell
         ripdrag
         satty
+        self'.packages.gamma-control
         slurp
         trash-cli
         vulkan-tools
         wev
+        wl-clipboard
+        wl-screenrec
         wlr-randr
         xdg-user-dirs
         ydotool

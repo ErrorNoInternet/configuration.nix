@@ -8,8 +8,9 @@ hl.config({
         allow_workspace_cycles = true,
     },
 
-    dwindle = {
-        preserve_split = true,
+    scrolling = {
+        column_width = 0.48,
+        explicit_column_widths = "0.333, 0.5, 0.667",
     },
 })
 
@@ -18,76 +19,84 @@ local function bind(mods, key, dispatcher, flags)
     hl.bind(mask == "" and key or (mask .. " + " .. key), dispatcher, flags)
 end
 
-bind({ mod }, "comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
+bind({ mod, "SHIFT" }, "comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 bind({ mod }, "D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-bind({ mod }, "escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
-bind({ mod }, "V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
+bind({ mod, "SHIFT" }, "escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+bind({ mod }, "G", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 bind({ mod }, "O", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
 bind({ mod }, "P", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
-bind({ mod }, "period", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher /emo"))
+bind({ mod, "SHIFT" }, "period", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher /emo"))
 bind({ mod }, "slash", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher /"))
 bind({ mod, "SHIFT" }, "O", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center calendar"))
-bind({ mod, "SHIFT" }, "P", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
+bind({ mod, "CTRL" }, "P", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
+bind({ mod, "SHIFT" }, "P", hl.dsp.exec_cmd("noctalia msg dpms-off"))
 
 bind({}, "PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 bind({}, "XF86SelectiveScreenshot", hl.dsp.exec_cmd("grimblast --freeze save area - | wl-copy"))
 bind({ "CTRL" }, "PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
+bind({ "ALT" }, "PRINT", hl.dsp.exec_cmd("grimblast copy active"))
 bind({ "CTRL" }, "XF86SelectiveScreenshot", hl.dsp.exec_cmd("grimblast --freeze save area - | satty -f-"))
 
-bind({ mod }, "L", hl.dsp.exec_cmd("loginctl lock-session"))
-bind({ mod, "CTRL", "SHIFT" }, "code:22", hl.dsp.exit())
-bind({ mod, "SHIFT" }, "L", hl.dsp.exec_cmd("(sleep 1 && noctalia msg dpms-off &) && loginctl lock-session"))
+bind({ mod, "ALT" }, "L", hl.dsp.exec_cmd("loginctl lock-session"))
+bind({ mod, "SHIFT" }, "E", hl.dsp.exit())
+bind({ mod, "ALT", "SHIFT" }, "L", hl.dsp.exec_cmd("(sleep 1 && noctalia msg dpms-off &) && loginctl lock-session"))
 bind({}, "switch:off:Lid Switch", hl.dsp.exec_cmd("loginctl lock-session"), { locked = true })
 bind({}, "switch:on:Lid Switch", hl.dsp.exec_cmd("loginctl lock-session"), { locked = true })
 
 bind({ mod }, "A", hl.dsp.exec_cmd('pkill -x fuzzel || scratchpad -g -l -m "fuzzel -d"'))
 bind({ mod }, "E", hl.dsp.workspace.toggle_special("inbox"))
 bind({ mod }, "S", hl.dsp.workspace.toggle_special("scratchpad"))
-bind({ mod }, "W", hl.dsp.workspace.toggle_special("communication"))
 bind({ mod, "SHIFT" }, "A", hl.dsp.exec_cmd("scratchpad"))
-bind({ mod, "SHIFT" }, "E", hl.dsp.window.move({ workspace = "special:inbox" }))
-bind({ mod, "SHIFT" }, "W", hl.dsp.window.move({ workspace = "special:communication" }))
 
 bind({ mod }, "RETURN", hl.dsp.exec_cmd(terminal))
+bind({ mod }, "T", hl.dsp.exec_cmd(terminal))
 bind({ mod, "SHIFT" }, "RETURN", hl.dsp.exec_cmd(terminal, { float = true, center = true }))
 bind({ mod }, "code:51", hl.dsp.exec_cmd("firefox"))
 bind({ mod, "SHIFT" }, "code:51", hl.dsp.exec_cmd("firefox", { float = true, center = true }))
 
-bind({ mod }, "down", hl.dsp.focus({ direction = "down" }))
-bind({ mod }, "left", hl.dsp.focus({ direction = "left" }))
-bind({ mod }, "right", hl.dsp.focus({ direction = "right" }))
-bind({ mod }, "up", hl.dsp.focus({ direction = "up" }))
+local directions = {
+    { key = "down", direction = "down" },
+    { key = "left", direction = "left" },
+    { key = "right", direction = "right" },
+    { key = "up", direction = "up" },
+    { key = "h", direction = "left" },
+    { key = "j", direction = "down" },
+    { key = "k", direction = "up" },
+    { key = "l", direction = "right" },
+}
+for _, entry in ipairs(directions) do
+    local monitor = entry.direction:sub(1, 1)
+    bind({ mod }, entry.key, hl.dsp.focus({ direction = entry.direction }))
+    bind({ mod, "CTRL" }, entry.key, hl.dsp.window.move({ direction = entry.direction }))
+    bind({ mod, "SHIFT" }, entry.key, hl.dsp.focus({ monitor = monitor }))
+    bind({ mod, "CTRL", "SHIFT" }, entry.key, hl.dsp.window.move({ monitor = monitor }))
+end
 
 bind({ mod }, "F", hl.dsp.window.fullscreen({ mode = "maximized" }))
-bind({ mod, "SHIFT" }, "Q", hl.dsp.window.close())
-bind({ mod }, "T", hl.dsp.group.toggle())
-bind({ mod }, "X", hl.dsp.window.float({ action = "toggle" }))
-bind({ mod }, "Z", hl.dsp.layout("togglesplit"))
-bind({ mod, "CTRL" }, "F", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "toggle" }))
+bind({ mod }, "Q", hl.dsp.window.close())
+bind({ mod }, "W", hl.dsp.group.toggle())
+bind({ mod }, "V", hl.dsp.window.float({ action = "toggle" }))
+bind({ mod, "CTRL", "SHIFT" }, "F", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "toggle" }))
 bind({ mod, "SHIFT" }, "F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-bind({ mod, "SHIFT" }, "T", hl.dsp.group.lock({ action = "toggle" }))
 
-bind({ mod, "CTRL" }, "left", hl.dsp.group.prev())
-bind({ mod, "CTRL" }, "right", hl.dsp.group.next())
-bind({ mod, "CTRL", "SHIFT" }, "down", hl.dsp.window.move({ direction = "down", group_aware = true }))
-bind({ mod, "CTRL", "SHIFT" }, "left", hl.dsp.window.move({ direction = "left", group_aware = true }))
-bind({ mod, "CTRL", "SHIFT" }, "right", hl.dsp.window.move({ direction = "right", group_aware = true }))
-bind({ mod, "CTRL", "SHIFT" }, "up", hl.dsp.window.move({ direction = "up", group_aware = true }))
+bind({ mod }, "comma", hl.dsp.group.prev())
+bind({ mod }, "period", hl.dsp.group.next())
+bind({ mod }, "bracketleft", hl.dsp.layout("consume_or_expel prev"))
+bind({ mod }, "bracketright", hl.dsp.layout("consume_or_expel next"))
 
-bind({ mod, "SHIFT" }, "down", hl.dsp.window.move({ direction = "down" }))
-bind({ mod, "SHIFT" }, "left", hl.dsp.window.move({ direction = "left" }))
-bind({ mod, "SHIFT" }, "right", hl.dsp.window.move({ direction = "right" }))
-bind({ mod, "SHIFT" }, "up", hl.dsp.window.move({ direction = "up" }))
+bind({ mod }, "R", hl.dsp.layout("colresize +conf"))
+bind({ mod, "SHIFT" }, "R", hl.dsp.layout("colresize -conf"))
+bind({ mod }, "minus", hl.dsp.layout("colresize -0.1"))
+bind({ mod }, "equal", hl.dsp.layout("colresize +0.1"))
+bind({ mod }, "C", hl.dsp.layout("center"))
+bind({ mod, "CTRL" }, "C", hl.dsp.layout("fit visible"))
+bind({ mod, "CTRL" }, "F", hl.dsp.layout("fit expand"))
 
 local move_offsets = {
     { key = "down", x = 0, y = 40 },
     { key = "left", x = -40, y = 0 },
     { key = "right", x = 40, y = 0 },
     { key = "up", x = 0, y = -40 },
-    { key = "h", x = -40, y = 0 },
-    { key = "j", x = 0, y = 40 },
-    { key = "k", x = 0, y = -40 },
-    { key = "l", x = 40, y = 0 },
 }
 for _, offset in ipairs(move_offsets) do
     bind(
@@ -125,12 +134,16 @@ end)
 bind({ mod }, "mouse_up", function()
     cycle(-1)
 end)
-bind({ mod, "CTRL" }, "mouse_down", hl.dsp.focus({ workspace = "r+1" }))
-bind({ mod, "CTRL" }, "mouse_up", hl.dsp.focus({ workspace = "r-1" }))
-bind({ mod, "CTRL", "SHIFT" }, "mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
-bind({ mod, "CTRL", "SHIFT" }, "mouse_up", hl.dsp.window.move({ workspace = "r-1" }))
-bind({ mod, "SHIFT" }, "mouse_down", hl.dsp.window.move({ workspace = "e+1" }))
-bind({ mod, "SHIFT" }, "mouse_up", hl.dsp.window.move({ workspace = "e-1" }))
+bind({ mod, "CTRL" }, "mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
+bind({ mod, "CTRL" }, "mouse_up", hl.dsp.window.move({ workspace = "r-1" }))
+bind({ mod }, "U", hl.dsp.focus({ workspace = "r+1" }))
+bind({ mod }, "I", hl.dsp.focus({ workspace = "r-1" }))
+bind({ mod }, "Next", hl.dsp.focus({ workspace = "r+1" }))
+bind({ mod }, "Prior", hl.dsp.focus({ workspace = "r-1" }))
+bind({ mod, "CTRL" }, "U", hl.dsp.window.move({ workspace = "r+1" }))
+bind({ mod, "CTRL" }, "I", hl.dsp.window.move({ workspace = "r-1" }))
+bind({ mod, "CTRL" }, "Next", hl.dsp.window.move({ workspace = "r+1" }))
+bind({ mod, "CTRL" }, "Prior", hl.dsp.window.move({ workspace = "r-1" }))
 bind({ mod }, "mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind({ mod }, "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
@@ -139,8 +152,8 @@ for i = 1, smw.get_amount_of_workspaces() do
     local n = tostring(i % 10)
     bind({ mod }, "code:" .. keypad_codes[i], smw.workspace(n))
     bind({ mod }, n, smw.workspace(n))
-    bind({ mod, "SHIFT" }, "code:" .. keypad_codes[i], smw.move_to_workspace(n))
-    bind({ mod, "SHIFT" }, n, smw.move_to_workspace(n))
+    bind({ mod, "CTRL" }, "code:" .. keypad_codes[i], smw.move_to_workspace(n))
+    bind({ mod, "CTRL" }, n, smw.move_to_workspace(n))
 end
 bind({ mod }, "mouse:274", hl.dsp.focus({ workspace = "previous_per_monitor" }))
 bind({ mod }, "mouse:275", hl.dsp.focus({ workspace = 10 }))
@@ -203,51 +216,7 @@ bind(
 )
 bind({}, "XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up 1"), { locked = true, repeating = true })
 
-bind({ mod, "CTRL", "SHIFT" }, "escape", hl.dsp.submap("clean"))
+bind({ mod }, "escape", hl.dsp.submap("clean"))
 hl.define_submap("clean", function()
-    bind({ mod, "CTRL", "SHIFT" }, "escape", hl.dsp.submap("reset"))
-end)
-
-bind({ mod }, "R", hl.dsp.submap("resize"))
-hl.define_submap("resize", function()
-    local resize_offsets = {
-        { key = "left", x = -40, y = 0 },
-        { key = "right", x = 40, y = 0 },
-        { key = "up", x = 0, y = -40 },
-        { key = "down", x = 0, y = 40 },
-        { key = "h", x = -40, y = 0 },
-        { key = "l", x = 40, y = 0 },
-        { key = "k", x = 0, y = -40 },
-        { key = "j", x = 0, y = 40 },
-    }
-    for _, offset in ipairs(resize_offsets) do
-        bind(
-            {},
-            offset.key,
-            hl.dsp.window.resize({ x = offset.x, y = offset.y, relative = true }),
-            { repeating = true }
-        )
-    end
-
-    local move_offsets = {
-        { mods = { "ALT" }, key = "down", x = 0, y = 40 },
-        { mods = { "ALT" }, key = "left", x = -40, y = 0 },
-        { mods = { "ALT" }, key = "right", x = 40, y = 0 },
-        { mods = { "ALT" }, key = "up", x = 0, y = -40 },
-        { mods = { "ALT" }, key = "h", x = -40, y = 0 },
-        { mods = { "ALT" }, key = "j", x = 0, y = 40 },
-        { mods = { "ALT" }, key = "k", x = 0, y = -40 },
-        { mods = { "ALT" }, key = "l", x = 40, y = 0 },
-    }
-    for _, offset in ipairs(move_offsets) do
-        bind(
-            offset.mods,
-            offset.key,
-            hl.dsp.window.move({ x = offset.x, y = offset.y, relative = true }),
-            { repeating = true }
-        )
-    end
-
-    bind({}, "escape", hl.dsp.submap("reset"))
-    bind({ mod }, "R", hl.dsp.submap("reset"))
+    bind({ mod }, "escape", hl.dsp.submap("reset"))
 end)

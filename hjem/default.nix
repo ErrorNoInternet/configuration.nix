@@ -39,6 +39,7 @@
       ./mangohud.nix
       ./mpv.nix
       ./newsboat.nix
+      ./niri
       ./noctalia.nix
       ./nvtop.nix
       ./qalculate.nix

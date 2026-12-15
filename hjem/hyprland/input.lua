@@ -13,6 +13,7 @@ hl.config({
             natural_scroll = true,
         },
         accel_profile = "flat",
+        follow_mouse = 0,
         repeat_delay = values.repeat_delay,
         repeat_rate = values.repeat_rate,
     },

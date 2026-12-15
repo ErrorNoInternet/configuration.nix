@@ -24,6 +24,8 @@
         "org/gnome/desktop/interface" = {
           color-scheme = "prefer-dark";
           font-name = "${config.fonts.preferredName} ${builtins.toString (config.fonts.preferredSize + 1)}";
+          gtk-theme = config.graphical.gtkTheme.name;
+          icon-theme = config.graphical.gtkTheme.iconName;
         };
         "org/gnome/desktop/wm/preferences".button-layout = ":";
       };

@@ -3,14 +3,14 @@ local colors = require("colors")
 hl.curve("extremeEaseOut", { type = "bezier", points = { { 0, 1 }, { 0, 1 } } })
 hl.curve("ease",           { type = "bezier", points = { { 0.32, 0 }, { 0.15, 1 } } })
 
-hl.animation({ leaf = "fade",             enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "fade",             enabled = true, speed = 4, bezier = "default" })
 hl.animation({ leaf = "fadeDpms",         enabled = true, speed = 6, bezier = "ease" })
-hl.animation({ leaf = "layers",           enabled = true, speed = 3, bezier = "extremeEaseOut", style = "popin 50%" })
-hl.animation({ leaf = "layersOut",        enabled = true, speed = 3, bezier = "extremeEaseOut", style = "popin 75%" })
-hl.animation({ leaf = "windows",          enabled = true, speed = 3, bezier = "extremeEaseOut", style = "popin 50%" })
-hl.animation({ leaf = "windowsOut",       enabled = true, speed = 3, bezier = "default",        style = "popin 75%" })
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 2, bezier = "extremeEaseOut", style = "slidefade 50%" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2, bezier = "extremeEaseOut", style = "slidefadevert -50%" })
+hl.animation({ leaf = "layers",           enabled = true, speed = 4, bezier = "extremeEaseOut", style = "popin 50%" })
+hl.animation({ leaf = "layersOut",        enabled = true, speed = 4, bezier = "extremeEaseOut", style = "popin 75%" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 4, bezier = "extremeEaseOut", style = "popin 50%" })
+hl.animation({ leaf = "windowsOut",       enabled = true, speed = 4, bezier = "default",        style = "popin 75%" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 3, bezier = "extremeEaseOut", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "extremeEaseOut", style = "slidefadevert -50%" })
 
 hl.config({
     ecosystem = {
@@ -71,9 +71,10 @@ hl.config({
     },
 
     general = {
-        border_size = 2,
+        border_size = 1,
         gaps_in = 4,
         gaps_out = 8,
+        layout = "scrolling",
         col = {
             active_border = colors.base05,
             inactive_border = colors.base03,

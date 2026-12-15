@@ -7,7 +7,7 @@
 }:
 {
   rum.programs.hypridle = {
-    inherit (osConfig.hyprland) enable;
+    inherit (osConfig.graphical) enable;
 
     settings = {
       general = {
@@ -34,7 +34,7 @@
     };
   };
 
-  systemd.services.hypridle = lib.mkIf osConfig.hyprland.enable {
+  systemd.services.hypridle = lib.mkIf osConfig.graphical.enable {
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     wantedBy = [ "graphical-session.target" ];

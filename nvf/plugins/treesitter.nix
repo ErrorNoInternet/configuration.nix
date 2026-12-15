@@ -19,6 +19,7 @@
       hyprlang
       ini
       java
+      kdl
       kotlin
       perl
       regex
