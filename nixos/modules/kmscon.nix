@@ -30,7 +30,7 @@ in
       config = {
         dpms-timeout = cfg.dpmsTimeout;
         font-name = config.fonts.preferredName;
-        font-size = config.fonts.preferredSize + 4;
+        font-size = config.fonts.preferredSize + 8;
         hwaccel = mkDefault true;
         libseat = false;
         term = "xterm-256color";
