@@ -28,7 +28,7 @@
       grab
       default-cache-ttl 259200
       max-cache-ttl 259200
-      pinentry-program ${pkgs.pinentry-curses}/bin/pinentry-curses
+      pinentry-program ${pkgs.pinentry-gnome3}/bin/pinentry-gnome3
     '';
   };
 }

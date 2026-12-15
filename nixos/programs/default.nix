@@ -52,9 +52,10 @@ in
       lfs.enable = true;
     };
 
-    gnupg.agent.enable = true;
-
-    ssh.startAgent = true;
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
 
     mosh.enable = true;
 
@@ -141,7 +142,6 @@ in
     patchelf
     pciutils
     perf
-    pinentry-curses
     poop
     powertop
     procs
