@@ -43,6 +43,7 @@ in
       shellInit = /* fish */ ''
         set -U fish_greeting
       '';
+      useBabelfish = true;
     };
 
     fuse.userAllowOther = true;
