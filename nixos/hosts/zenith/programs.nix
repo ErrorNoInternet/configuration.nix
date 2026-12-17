@@ -30,6 +30,40 @@
 
       capSysAdmin = true;
       openFirewall = true;
+
+      applications = {
+        env.PATH = "$(PATH):$(HOME)/.local/bin";
+        apps = [
+          {
+            name = "Desktop";
+            image-path = "desktop.png";
+          }
+          {
+            name = "Steam Big Picture";
+            image-path = "steam.png";
+            detached = [ "sudo -u error setsid steam steam://open/bigpicture" ];
+            prep-cmd = [
+              {
+                undo = "sudo -u error setsid steam steam://close/bigpicture";
+              }
+            ];
+          }
+        ];
+      };
+
+      settings = {
+        capture = "kms";
+        encoder = "vaapi";
+        global_prep_cmd = builtins.toJSON [
+          {
+            do = "niri msg action power-on-monitors || true";
+          }
+        ];
+        hevc_mode = 1;
+        key_rightalt_to_key_win = true;
+        upnp = true;
+        wan_encryption_mode = 2;
+      };
     };
   };
 
