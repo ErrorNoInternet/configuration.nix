@@ -81,6 +81,7 @@
     android-mic
     android-studio
     android-tools
+    antigravity-cli
     chromium
     claude-code
     codex
