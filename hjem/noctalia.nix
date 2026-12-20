@@ -22,11 +22,11 @@ in
         capsule_thickness = 0.74;
         center = [ ];
         end = [
-          "group:resources"
           "privacy"
           "recorder"
           "tray"
           "notifications"
+          "group:resources"
           "group:rf"
           "volume"
           "battery"
