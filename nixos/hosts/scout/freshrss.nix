@@ -19,6 +19,6 @@
     api.enable = true;
     virtualHost = "freshrss.error.tuxcord.net";
     passwordFile = config.age.secrets.freshrss.path;
-    baseUrl = "https://freshrss.error.tuxcord.net:18080";
+    baseUrl = "https://freshrss.error.tuxcord.net";
   };
 }

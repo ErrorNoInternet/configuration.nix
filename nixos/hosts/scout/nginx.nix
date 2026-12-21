@@ -1,7 +1,4 @@
 { pkgs, ... }:
-let
-  usedTCPPorts = [ 18080 ];
-in
 {
   environment.persistence."/persist".directories = [
     {
@@ -20,9 +17,6 @@ in
     ];
   };
 
-  networking.firewall.allowedTCPPorts = usedTCPPorts;
-  upnp.tcpPorts = usedTCPPorts;
-
   services.nginx = {
     enable = true;
     additionalModules = with pkgs.nginxModules; [ dav ];
@@ -37,14 +31,6 @@ in
           acmeRoot = null;
           forceSSL = true;
           useACMEHost = "errornointernet.tuxcord.net";
-
-          listen = [
-            {
-              addr = "0.0.0.0";
-              port = 18080;
-              ssl = true;
-            }
-          ];
         };
       in
       {
