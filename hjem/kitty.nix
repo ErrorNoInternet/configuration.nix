@@ -37,6 +37,7 @@
 
         map = [
           "ctrl+shift+f"
+          "ctrl+shift+o"
           "ctrl+shift+p"
           "ctrl+shift+r"
           "ctrl+shift+s"
