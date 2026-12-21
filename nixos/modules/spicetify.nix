@@ -2,6 +2,7 @@
   config,
   inputs',
   lib,
+  pkgs,
   self,
   ...
 }:
@@ -25,7 +26,22 @@ in
       {
         enable = true;
 
+        # TODO: remove when Chromium 161 release
+        spotifyPackage = pkgs.spotify.overrideAttrs (old: {
+          preFixup =
+            (old.preFixup or "")
+            + lib.optionalString config.hardware.nvidia.enabled ''
+              gappsWrapperArgs+=(
+                --set __GLX_VENDOR_LIBRARY_NAME nvidia
+                --set __NV_PRIME_RENDER_OFFLOAD 1
+                --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0
+                --set __VK_LAYER_NV_optimus NVIDIA_only
+              )
+            '';
+        });
+
         theme = spicePkgs.themes.lucid;
+        wayland = if config.hardware.nvidia.enabled then false else null;
         enabledExtensions = with spicePkgs.extensions; [
           adblock
           copyToClipboard
