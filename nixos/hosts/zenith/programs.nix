@@ -117,7 +117,6 @@
     android-tools
     antigravity-cli
     chromium
-    claude-code
     codex
     concord-tui
     distrobox
