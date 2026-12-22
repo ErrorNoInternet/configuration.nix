@@ -246,6 +246,7 @@ in
         vulkan-tools
         wev
         wl-clipboard
+        wl-mirror
         wl-screenrec
         wlr-randr
         xdg-user-dirs
