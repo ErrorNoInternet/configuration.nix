@@ -583,6 +583,7 @@
         "sbox": "sbox",
         "serein": "serein",
         "spicetify-nix": "spicetify-nix",
+        "website": "website",
         "zmem": "zmem"
       }
     },
@@ -695,6 +696,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "website": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797934563,
+        "narHash": "sha256-US0FdfnovrmVryuMtCV3j/cv4Hm03Dka6CEzAh+W0Uc=",
+        "owner": "ErrorNoInternet",
+        "repo": "website",
+        "rev": "3aa794968cd48f87320ebe9f1bc68e97a0ea0ded",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ErrorNoInternet",
+        "repo": "website",
         "type": "github"
       }
     },

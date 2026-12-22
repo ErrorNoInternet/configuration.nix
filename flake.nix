@@ -101,6 +101,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    website = {
+      url = "github:ErrorNoInternet/website";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zmem = {
       url = "github:xeome/Zmem";
       inputs.nixpkgs.follows = "nixpkgs";
