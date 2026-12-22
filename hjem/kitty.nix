@@ -46,7 +46,7 @@
           "ctrl+shift+minus change_font_size all -0.5"
           "ctrl+shift+equal change_font_size all +0.5"
           "shift+enter send_text all \\x1b[13;2u"
-          "ctrl+minus send_text all \\x1f"
+          "ctrl+minus send_text all \\x1b[45;5u"
         ];
 
         background = base00;
