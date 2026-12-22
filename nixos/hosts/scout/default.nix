@@ -6,6 +6,7 @@
     ./hardware.nix
     ./hermes.nix
     ./nginx.nix
+    ./pirc.nix
     ./programs.nix
     ./storage.nix
     ./subsidy-index.nix
