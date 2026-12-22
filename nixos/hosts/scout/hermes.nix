@@ -16,6 +16,11 @@ let
     .nodes.hermes-agent.original.ref;
   };
 
+  python = map (name: pkgs.writeShellScriptBin name ''exec ${package.hermesVenv}/bin/python "$@"'') [
+    "python"
+    "python3"
+  ];
+
   mobileConnector = pkgs.runCommand "hermes-mobile-app-connector" { } ''
     cp -r ${self.pins.hermes-official-plugins}/hermes-mobile-app-connector $out
   '';
@@ -32,6 +37,7 @@ in
     inherit package;
     stateDir = "/persist/var/lib/hermes";
     environmentFiles = [ config.age.secrets.hermes.path ];
+    extraPackages = python;
     extraPlugins = [ mobileConnector ];
 
     settings = {
@@ -41,6 +47,9 @@ in
       };
 
       plugins.enabled = [ "hermes-mobile-app-connector" ];
+
+      stt.provider = "groq";
+      voice.greeting = false;
 
       webapp = {
         enabled = true;
