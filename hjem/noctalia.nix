@@ -45,7 +45,7 @@ in
         thickness = 40;
 
         dead_zone = {
-          click_through = true;
+          click_through = false;
 
           actions = {
             left = "panel-toggle control-center home";
