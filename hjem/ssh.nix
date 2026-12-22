@@ -4,7 +4,7 @@ let
     "100.96.0.1" = {
       ForwardAgent = "yes";
     };
-    "error.tuxcord.net" = {
+    "errornointernet.tuxcord.net" = {
       ForwardAgent = "yes";
     };
     "scout.error.tuxcord.net" = {
