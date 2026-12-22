@@ -52,9 +52,39 @@ in
         provider = "opencode-go";
       };
 
+      compression.threshold_tokens = 400000;
+      cron.wrap_response = false;
+
+      discord.no_thread_channels = [
+        "1072403569782833242"
+        "1424805403593805856"
+        "1424846910149103770"
+      ];
+
+      display = {
+        memory_notifications = "off";
+        platforms.discord = {
+          long_running_notifications = false;
+          streaming = true;
+          tool_progress = "off";
+        };
+      };
+
+      platforms.discord.home_channel = {
+        chat_id = "1568137079160836166";
+        name = "errornointernet";
+        platform = "discord";
+      };
+
       plugins.enabled = [ "hermes-mobile-app-connector" ];
 
-      stt.provider = "groq";
+      streaming.enabled = true;
+
+      stt = {
+        echo_transcripts = false;
+        provider = "groq";
+      };
+
       voice.greeting = false;
 
       webapp = {
