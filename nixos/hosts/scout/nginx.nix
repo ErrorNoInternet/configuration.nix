@@ -25,11 +25,25 @@
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
 
+    commonHttpConfig = ''
+      real_ip_header proxy_protocol;
+      set_real_ip_from 10.0.2.15;
+    '';
+
+    defaultListen = [
+      {
+        addr = "0.0.0.0";
+        port = 443;
+        proxyProtocol = true;
+        ssl = true;
+      }
+    ];
+
     virtualHosts =
       let
         defaultOptions = {
           acmeRoot = null;
-          forceSSL = true;
+          onlySSL = true;
           useACMEHost = "errornointernet.tuxcord.net";
         };
       in
