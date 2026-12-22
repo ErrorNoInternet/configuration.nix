@@ -55,17 +55,19 @@ in
       compression.threshold_tokens = 400000;
       cron.wrap_response = false;
 
-      discord.no_thread_channels = [
-        "1072403569782833242"
-        "1424805403593805856"
-        "1424846910149103770"
-      ];
+      discord = {
+        no_thread_channels = [
+          "1072403569782833242"
+          "1424805403593805856"
+          "1424846910149103770"
+        ];
+        reactions = false;
+      };
 
       display = {
         memory_notifications = "off";
         platforms.discord = {
           long_running_notifications = false;
-          streaming = true;
           tool_progress = "off";
         };
       };
@@ -77,8 +79,6 @@ in
       };
 
       plugins.enabled = [ "hermes-mobile-app-connector" ];
-
-      streaming.enabled = true;
 
       stt = {
         echo_transcripts = false;
