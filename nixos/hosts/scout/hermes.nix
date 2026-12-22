@@ -37,7 +37,13 @@ in
     inherit package;
     stateDir = "/persist/var/lib/hermes";
     environmentFiles = [ config.age.secrets.hermes.path ];
-    extraPackages = python;
+    extraPackages =
+      python
+      ++ (with pkgs; [
+        curl
+        poppler-utils
+        yt-dlp
+      ]);
     extraPlugins = [ mobileConnector ];
 
     settings = {
