@@ -52,6 +52,7 @@ in
         provider = "opencode-go";
       };
 
+      browser.executable_path = lib.getExe pkgs.chromium;
       compression.threshold_tokens = 400000;
       cron.wrap_response = false;
 
@@ -94,6 +95,12 @@ in
     };
   };
 
+  fonts.packages = with pkgs; [
+    dejavu_fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+  ];
+
   services.nginx.virtualHosts.${domainName} = {
     acmeRoot = null;
     onlySSL = true;
@@ -117,4 +124,8 @@ in
     MemoryMax = "2G";
     PrivateDevices = true;
   };
+
+  systemd.slices."user-${toString config.users.users.hermes.uid}".sliceConfig.MemoryMax = "4G";
+
+  users.users.hermes.uid = 988;
 }
