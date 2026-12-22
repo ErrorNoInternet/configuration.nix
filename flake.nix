@@ -19,6 +19,14 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent/v1.0.8";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        home-manager.follows = "";
+      };
+    };
+
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";

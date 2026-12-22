@@ -4,6 +4,7 @@
     ./couchdb.nix
     ./freshrss.nix
     ./hardware.nix
+    ./hermes.nix
     ./nginx.nix
     ./programs.nix
     ./storage.nix

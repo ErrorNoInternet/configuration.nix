@@ -22,6 +22,10 @@ in
     zenith
     scout
   ];
+  "hermes.age".publicKeys = [
+    zenith
+    scout
+  ];
   "ntfy.age".publicKeys = systems;
   "usbguard.age".publicKeys = [
     zenith

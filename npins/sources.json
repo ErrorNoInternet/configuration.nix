@@ -81,6 +81,19 @@
       "url": "https://github.com/956zs/hecatectl/archive/26ec65e8fa2364b017f296c80dca7a8d032d3fbc.tar.gz",
       "hash": "sha256-trHnoohCoF+7pXD83g28e1E7J1vZK/mApjQYV7AQgyk="
     },
+    "hermes-official-plugins": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NousResearch",
+        "repo": "hermes-official-plugins"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4ee5f2e99f354acd93753763439c268fa40af808",
+      "url": "https://github.com/NousResearch/hermes-official-plugins/archive/4ee5f2e99f354acd93753763439c268fa40af808.tar.gz",
+      "hash": "sha256-5Z3M3J7+ezgDi/l+SCDN5kHE24X4MlECI+jsx3omR4U="
+    },
     "jj-conflict-highlight.nvim": {
       "type": "Git",
       "repository": {
