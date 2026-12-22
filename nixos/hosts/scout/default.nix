@@ -7,6 +7,7 @@
     ./nginx.nix
     ./programs.nix
     ./storage.nix
+    ./subsidy-index.nix
     ./website.nix
   ];
 
