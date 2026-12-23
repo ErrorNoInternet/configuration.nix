@@ -138,7 +138,12 @@ in
         provider = "groq";
       };
 
-      voice.greeting = false;
+      tts.provider = "gemini";
+
+      voice = {
+        greeting = false;
+        voice_chat_mode = "gemini-live";
+      };
 
       webapp = {
         enabled = true;
