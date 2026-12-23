@@ -132,8 +132,6 @@ in
           platform = "discord";
         };
 
-        plugins.enabled = [ "hermes-mobile-app-connector" ];
-
         stt = {
           echo_transcripts = false;
           provider = "groq";
