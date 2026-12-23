@@ -23,162 +23,169 @@ let
   '';
 in
 {
-  environment.systemPackages = [
-    (pkgs.writeShellScriptBin "pirc-relay" ''
-      export PIRC_RELAY_DATA_DIR=/var/lib/pirc-relay
-      export PIRC_RELAY_URL=wss://pirc.error.tuxcord.net
-      exec ${relay}/pirc-relay "$@"
-    '')
-    (pkgs.writeShellScriptBin "pirc-web" ''
-      export PIRC_WEB_DIR=/var/lib/pirc-web
-      export PIRC_WEB_PAGE=${web}/page
-      export PIRC_WEB_ORIGIN=https://pirc.error.tuxcord.net
-      export PIRC_WEB_LISTEN=127.0.0.1:7402
-      export PIRC_WEB_PLAINTEXT=true
-      export PIRC_WEB_TRUSTED_PROXIES=127.0.0.1
-      exec ${pkgs.nodejs_24}/bin/node ${web}/pirc-web.mjs "$@"
-    '')
-  ];
-  users.groups = {
-    pirc-relay = { };
-    pirc-web = { };
+  environment = {
+    persistence."/persist".directories = [
+      {
+        directory = "/var/lib/pirc-relay";
+        user = "pirc-relay";
+        group = "pirc-relay";
+        mode = "0700";
+      }
+      {
+        directory = "/var/lib/pirc-web";
+        user = "pirc-web";
+        group = "pirc-web";
+        mode = "0700";
+      }
+    ];
+
+    systemPackages = [
+      (pkgs.writeShellScriptBin "pirc-relay" ''
+        export PIRC_RELAY_DATA_DIR=/var/lib/pirc-relay
+        export PIRC_RELAY_URL=wss://pirc.error.tuxcord.net
+        exec ${relay}/pirc-relay "$@"
+      '')
+      (pkgs.writeShellScriptBin "pirc-web" ''
+        export PIRC_WEB_DIR=/var/lib/pirc-web
+        export PIRC_WEB_PAGE=${web}/page
+        export PIRC_WEB_ORIGIN=https://pirc.error.tuxcord.net
+        export PIRC_WEB_LISTEN=127.0.0.1:7402
+        export PIRC_WEB_PLAINTEXT=true
+        export PIRC_WEB_TRUSTED_PROXIES=127.0.0.1
+        exec ${pkgs.nodejs_24}/bin/node ${web}/pirc-web.mjs "$@"
+      '')
+    ];
   };
 
-  users.users = {
+  users = {
+    groups = {
+      pirc-relay = { };
+      pirc-web = { };
+    };
+
+    users = {
+      pirc-relay = {
+        isSystemUser = true;
+        group = "pirc-relay";
+        home = "/var/lib/pirc-relay";
+      };
+
+      pirc-web = {
+        isSystemUser = true;
+        group = "pirc-web";
+        home = "/var/lib/pirc-web";
+      };
+    };
+  };
+
+  systemd.services = {
     pirc-relay = {
-      isSystemUser = true;
-      group = "pirc-relay";
-      home = "/var/lib/pirc-relay";
+      description = "PiRC relay";
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+
+      environment = {
+        PIRC_RELAY_DATA_DIR = "/var/lib/pirc-relay";
+        PIRC_RELAY_LISTEN = "127.0.0.1:8443";
+        PIRC_RELAY_PLAINTEXT = "true";
+        PIRC_RELAY_TRUSTED_PROXIES = "127.0.0.1";
+        PIRC_RELAY_PUSH_GATEWAY = "https://push.pirc.dev";
+        PIRC_RELAY_URL = "wss://pirc.error.tuxcord.net";
+      };
+
+      serviceConfig = {
+        Type = "simple";
+        User = "pirc-relay";
+        Group = "pirc-relay";
+        ExecStart = "${relay}/pirc-relay serve";
+        Restart = "on-failure";
+        RestartSec = 5;
+        StateDirectory = "pirc-relay";
+        StateDirectoryMode = "0700";
+
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = "";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectKernelLogs = true;
+        ProtectControlGroups = true;
+        ProtectClock = true;
+        ProtectHostname = true;
+        ProtectProc = "invisible";
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        LockPersonality = true;
+        MemoryDenyWriteExecute = true;
+        SystemCallArchitectures = "native";
+        SystemCallFilter = [ "@system-service" ];
+        UMask = "0077";
+      };
     };
 
     pirc-web = {
-      isSystemUser = true;
-      group = "pirc-web";
-      home = "/var/lib/pirc-web";
-    };
-  };
-
-  environment.persistence."/persist".directories = [
-    {
-      directory = "/var/lib/pirc-relay";
-      user = "pirc-relay";
-      group = "pirc-relay";
-      mode = "0700";
-    }
-    {
-      directory = "/var/lib/pirc-web";
-      user = "pirc-web";
-      group = "pirc-web";
-      mode = "0700";
-    }
-  ];
-
-  systemd.services.pirc-relay = {
-    description = "PiRC relay";
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" ];
-
-    environment = {
-      PIRC_RELAY_DATA_DIR = "/var/lib/pirc-relay";
-      PIRC_RELAY_LISTEN = "127.0.0.1:8443";
-      PIRC_RELAY_PLAINTEXT = "true";
-      PIRC_RELAY_TRUSTED_PROXIES = "127.0.0.1";
-      PIRC_RELAY_PUSH_GATEWAY = "https://push.pirc.dev";
-      PIRC_RELAY_URL = "wss://pirc.error.tuxcord.net";
-    };
-
-    serviceConfig = {
-      Type = "simple";
-      User = "pirc-relay";
-      Group = "pirc-relay";
-      ExecStart = "${relay}/pirc-relay serve";
-      Restart = "on-failure";
-      RestartSec = 5;
-      StateDirectory = "pirc-relay";
-      StateDirectoryMode = "0700";
-
-      NoNewPrivileges = true;
-      CapabilityBoundingSet = "";
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateTmp = true;
-      PrivateDevices = true;
-      ProtectKernelTunables = true;
-      ProtectKernelModules = true;
-      ProtectKernelLogs = true;
-      ProtectControlGroups = true;
-      ProtectClock = true;
-      ProtectHostname = true;
-      ProtectProc = "invisible";
-      RestrictAddressFamilies = [
-        "AF_INET"
-        "AF_INET6"
-        "AF_UNIX"
+      description = "PiRC web app";
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "network-online.target" ];
+      after = [
+        "network-online.target"
+        "pirc-relay.service"
       ];
-      RestrictNamespaces = true;
-      RestrictRealtime = true;
-      RestrictSUIDSGID = true;
-      LockPersonality = true;
-      MemoryDenyWriteExecute = true;
-      SystemCallArchitectures = "native";
-      SystemCallFilter = [ "@system-service" ];
-      UMask = "0077";
-    };
-  };
 
-  systemd.services.pirc-web = {
-    description = "PiRC web app";
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "network-online.target" ];
-    after = [
-      "network-online.target"
-      "pirc-relay.service"
-    ];
+      environment = {
+        PIRC_WEB_DIR = "/var/lib/pirc-web";
+        PIRC_WEB_PAGE = "${web}/page";
+        PIRC_WEB_ORIGIN = "https://pirc.error.tuxcord.net";
+        PIRC_WEB_LISTEN = "127.0.0.1:7402";
+        PIRC_WEB_PLAINTEXT = "true";
+        PIRC_WEB_TRUSTED_PROXIES = "127.0.0.1";
+      };
 
-    environment = {
-      PIRC_WEB_DIR = "/var/lib/pirc-web";
-      PIRC_WEB_PAGE = "${web}/page";
-      PIRC_WEB_ORIGIN = "https://pirc.error.tuxcord.net";
-      PIRC_WEB_LISTEN = "127.0.0.1:7402";
-      PIRC_WEB_PLAINTEXT = "true";
-      PIRC_WEB_TRUSTED_PROXIES = "127.0.0.1";
-    };
+      serviceConfig = {
+        Type = "simple";
+        User = "pirc-web";
+        Group = "pirc-web";
+        ExecStart = "${pkgs.nodejs_24}/bin/node ${web}/pirc-web.mjs serve";
+        Restart = "on-failure";
+        RestartSec = 5;
+        StateDirectory = "pirc-web";
+        StateDirectoryMode = "0700";
 
-    serviceConfig = {
-      Type = "simple";
-      User = "pirc-web";
-      Group = "pirc-web";
-      ExecStart = "${pkgs.nodejs_24}/bin/node ${web}/pirc-web.mjs serve";
-      Restart = "on-failure";
-      RestartSec = 5;
-      StateDirectory = "pirc-web";
-      StateDirectoryMode = "0700";
-
-      NoNewPrivileges = true;
-      CapabilityBoundingSet = "";
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateTmp = true;
-      PrivateDevices = true;
-      ProtectKernelTunables = true;
-      ProtectKernelModules = true;
-      ProtectKernelLogs = true;
-      ProtectControlGroups = true;
-      ProtectClock = true;
-      ProtectHostname = true;
-      ProtectProc = "invisible";
-      RestrictAddressFamilies = [
-        "AF_INET"
-        "AF_INET6"
-        "AF_UNIX"
-      ];
-      RestrictNamespaces = true;
-      RestrictRealtime = true;
-      RestrictSUIDSGID = true;
-      LockPersonality = true;
-      SystemCallArchitectures = "native";
-      UMask = "0077";
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = "";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectKernelLogs = true;
+        ProtectControlGroups = true;
+        ProtectClock = true;
+        ProtectHostname = true;
+        ProtectProc = "invisible";
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        LockPersonality = true;
+        SystemCallArchitectures = "native";
+        UMask = "0077";
+      };
     };
   };
 
@@ -187,17 +194,19 @@ in
     onlySSL = true;
     useACMEHost = "errornointernet.tuxcord.net";
 
-    locations."/v1alpha1" = {
-      proxyPass = "http://127.0.0.1:8443";
-      proxyWebsockets = true;
-    };
+    locations = {
+      "/v1alpha1" = {
+        proxyPass = "http://127.0.0.1:8443";
+        proxyWebsockets = true;
+      };
 
-    locations."/" = {
-      proxyPass = "http://127.0.0.1:7402";
-      extraConfig = ''
-        proxy_buffering off;
-        proxy_read_timeout 1h;
-      '';
+      "/" = {
+        proxyPass = "http://127.0.0.1:7402";
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_read_timeout 1h;
+        '';
+      };
     };
   };
 }

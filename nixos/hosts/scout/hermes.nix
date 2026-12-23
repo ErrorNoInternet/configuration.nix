@@ -77,77 +77,90 @@ in
 
   age.secrets.hermes.file = "${self}/agenix/hermes.age";
 
-  services.hermes-agent = {
-    enable = true;
-    addToSystemPackages = true;
+  services = {
+    hermes-agent = {
+      enable = true;
+      addToSystemPackages = true;
 
-    inherit package;
-    stateDir = "/persist/var/lib/hermes";
-    environmentFiles = [ config.age.secrets.hermes.path ];
-    extraPackages =
-      python
-      ++ screen
-      ++ (with pkgs; [
-        curl
-        poppler-utils
-        yt-dlp
-      ]);
-    extraPlugins = [ mobileConnector ];
+      inherit package;
+      stateDir = "/persist/var/lib/hermes";
+      environmentFiles = [ config.age.secrets.hermes.path ];
+      extraPackages =
+        python
+        ++ screen
+        ++ (with pkgs; [
+          curl
+          poppler-utils
+          yt-dlp
+        ]);
+      extraPlugins = [ mobileConnector ];
 
-    settings = {
-      model = {
-        default = "deepseek-v4.1-flash";
-        provider = "opencode-go";
-      };
+      settings = {
+        model = {
+          default = "deepseek-v4.1-flash";
+          provider = "opencode-go";
+        };
 
-      browser = {
-        executable_path = lib.getExe pkgs.chromium;
-        headed = true;
-      };
+        browser = {
+          executable_path = lib.getExe pkgs.chromium;
+          headed = true;
+        };
 
-      compression.threshold_tokens = 400000;
-      cron.wrap_response = false;
+        compression.threshold_tokens = 400000;
+        cron.wrap_response = false;
 
-      discord = {
-        no_thread_channels = [
-          "1072403569782833242"
-          "1424805403593805856"
-          "1424846910149103770"
-        ];
-        reactions = false;
-      };
+        discord = {
+          no_thread_channels = [
+            "1072403569782833242"
+            "1424805403593805856"
+            "1424846910149103770"
+          ];
+          reactions = false;
+        };
 
-      display = {
-        memory_notifications = "off";
-        platforms.discord = {
-          long_running_notifications = false;
-          tool_progress = "off";
+        display = {
+          memory_notifications = "off";
+          platforms.discord = {
+            long_running_notifications = false;
+            tool_progress = "off";
+          };
+        };
+
+        platforms.discord.home_channel = {
+          chat_id = "1568137079160836166";
+          name = "errornointernet";
+          platform = "discord";
+        };
+
+        plugins.enabled = [ "hermes-mobile-app-connector" ];
+
+        stt = {
+          echo_transcripts = false;
+          provider = "groq";
+        };
+
+        tts.provider = "gemini";
+
+        voice = {
+          greeting = false;
+          voice_chat_mode = "gemini-live";
+        };
+
+        webapp = {
+          enabled = true;
+          public_url = "https://${domainName}";
         };
       };
+    };
 
-      platforms.discord.home_channel = {
-        chat_id = "1568137079160836166";
-        name = "errornointernet";
-        platform = "discord";
-      };
+    nginx.virtualHosts.${domainName} = {
+      acmeRoot = null;
+      onlySSL = true;
+      useACMEHost = "errornointernet.tuxcord.net";
 
-      plugins.enabled = [ "hermes-mobile-app-connector" ];
-
-      stt = {
-        echo_transcripts = false;
-        provider = "groq";
-      };
-
-      tts.provider = "gemini";
-
-      voice = {
-        greeting = false;
-        voice_chat_mode = "gemini-live";
-      };
-
-      webapp = {
-        enabled = true;
-        public_url = "https://${domainName}";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:9120";
+        proxyWebsockets = true;
       };
     };
   };
@@ -158,40 +171,31 @@ in
     noto-fonts-color-emoji
   ];
 
-  services.nginx.virtualHosts.${domainName} = {
-    acmeRoot = null;
-    onlySSL = true;
-    useACMEHost = "errornointernet.tuxcord.net";
+  systemd = {
+    services.hermes-agent = {
+      environment = {
+        ACCESSIBILITY_ENABLED = "1";
+        HERMES_CUA_DRIVER_CMD = lib.getExe cuaDriver;
+        XDG_DATA_DIRS = lib.makeSearchPath "share" screen;
+      };
 
-    locations."/" = {
-      proxyPass = "http://127.0.0.1:9120";
-      proxyWebsockets = true;
+      serviceConfig = {
+        CPUWeight = 50;
+        InaccessiblePaths = [
+          "/persist/var/lib/couchdb"
+          "/persist/var/lib/freshrss"
+          "/srv"
+          "/var/lib/couchdb"
+          "/var/lib/freshrss"
+        ];
+        MemoryMax = "4G";
+        OOMPolicy = "continue";
+        PrivateDevices = true;
+      };
     };
+
+    slices."user-${toString config.users.users.hermes.uid}".sliceConfig.MemoryMax = "4G";
   };
-
-  systemd.services.hermes-agent = {
-    environment = {
-      ACCESSIBILITY_ENABLED = "1";
-      HERMES_CUA_DRIVER_CMD = lib.getExe cuaDriver;
-      XDG_DATA_DIRS = lib.makeSearchPath "share" screen;
-    };
-
-    serviceConfig = {
-      CPUWeight = 50;
-      InaccessiblePaths = [
-        "/persist/var/lib/couchdb"
-        "/persist/var/lib/freshrss"
-        "/srv"
-        "/var/lib/couchdb"
-        "/var/lib/freshrss"
-      ];
-      MemoryMax = "4G";
-      OOMPolicy = "continue";
-      PrivateDevices = true;
-    };
-  };
-
-  systemd.slices."user-${toString config.users.users.hermes.uid}".sliceConfig.MemoryMax = "4G";
 
   users.users.hermes.uid = 988;
 }

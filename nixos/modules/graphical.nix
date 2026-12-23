@@ -196,11 +196,9 @@ in
     };
 
     environment = {
-      persistence."/persist" = {
-        directories = [
-          "/var/lib/ly"
-        ];
-      };
+      persistence."/persist".directories = [
+        "/var/lib/ly"
+      ];
 
       sessionVariables = {
         BROWSER = "firefox";

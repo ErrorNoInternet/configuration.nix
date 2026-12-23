@@ -1,12 +1,19 @@
 { pkgs, ... }:
 {
-  environment.persistence."/persist".directories = [
-    {
-      directory = "/etc/nginx";
-      group = "nginx";
-      user = "nginx";
-    }
-  ];
+  environment = {
+    persistence."/persist".directories = [
+      {
+        directory = "/etc/nginx";
+        group = "nginx";
+        user = "nginx";
+      }
+    ];
+
+    systemPackages = with pkgs; [
+      apacheHttpd
+      nginx
+    ];
+  };
 
   users = {
     groups.webdav = { };
@@ -96,9 +103,4 @@
       "/srv"
     ];
   };
-
-  environment.systemPackages = with pkgs; [
-    apacheHttpd
-    nginx
-  ];
 }
