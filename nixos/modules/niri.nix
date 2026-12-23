@@ -29,6 +29,12 @@ in
       "org.freedesktop.impl.portal.Screenshot" = "gnome";
     };
 
+    systemd.user.services.niri.serviceConfig = {
+      CPUSchedulingPolicy = "rr";
+      CPUSchedulingPriority = 1;
+      CPUSchedulingResetOnFork = true;
+    };
+
     environment.systemPackages = [ pkgs.xwayland-satellite ];
   };
 }
