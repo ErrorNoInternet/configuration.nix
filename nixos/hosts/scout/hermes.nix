@@ -16,9 +16,56 @@ let
     .nodes.hermes-agent.original.ref;
   };
 
+  cuaDriver =
+    let
+      pin = (lib.importJSON "${inputs.hermes-agent}/pm/lock.json").packages.cua-driver;
+    in
+    pkgs.stdenv.mkDerivation {
+      pname = "cua-driver";
+      inherit (pin) version;
+
+      src = pkgs.fetchurl { inherit (pin.artifacts.linux-x64) sha256 url; };
+      sourceRoot = ".";
+
+      nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+
+      buildInputs = with pkgs; [
+        libx11
+        libxi
+        libxkbcommon
+        libxtst
+        stdenv.cc.cc.lib
+      ];
+
+      installPhase = ''
+        install -Dm755 -t $out/bin cua-cursor-theme cua-driver
+      '';
+
+      meta.mainProgram = "cua-driver";
+    };
+
   python = map (name: pkgs.writeShellScriptBin name ''exec ${package.hermesVenv}/bin/python "$@"'') [
     "python"
     "python3"
+  ];
+
+  screen = with pkgs; [
+    at-spi2-core
+    dbus
+    papirus-icon-theme
+    setxkbmap
+    tigervnc
+    xauth
+    xdpyinfo
+    xfce4-panel
+    xfce4-settings
+    xfce4-terminal
+    xfconf
+    xfdesktop
+    xfwm4
+    xprop
+    xset
+    xsetroot
   ];
 
   mobileConnector = pkgs.runCommand "hermes-mobile-app-connector" { } ''
@@ -39,6 +86,7 @@ in
     environmentFiles = [ config.age.secrets.hermes.path ];
     extraPackages =
       python
+      ++ screen
       ++ (with pkgs; [
         curl
         poppler-utils
@@ -52,7 +100,11 @@ in
         provider = "opencode-go";
       };
 
-      browser.executable_path = lib.getExe pkgs.chromium;
+      browser = {
+        executable_path = lib.getExe pkgs.chromium;
+        headed = true;
+      };
+
       compression.threshold_tokens = 400000;
       cron.wrap_response = false;
 
@@ -112,17 +164,26 @@ in
     };
   };
 
-  systemd.services.hermes-agent.serviceConfig = {
-    CPUWeight = 50;
-    InaccessiblePaths = [
-      "/persist/var/lib/couchdb"
-      "/persist/var/lib/freshrss"
-      "/srv"
-      "/var/lib/couchdb"
-      "/var/lib/freshrss"
-    ];
-    MemoryMax = "2G";
-    PrivateDevices = true;
+  systemd.services.hermes-agent = {
+    environment = {
+      ACCESSIBILITY_ENABLED = "1";
+      HERMES_CUA_DRIVER_CMD = lib.getExe cuaDriver;
+      XDG_DATA_DIRS = lib.makeSearchPath "share" screen;
+    };
+
+    serviceConfig = {
+      CPUWeight = 50;
+      InaccessiblePaths = [
+        "/persist/var/lib/couchdb"
+        "/persist/var/lib/freshrss"
+        "/srv"
+        "/var/lib/couchdb"
+        "/var/lib/freshrss"
+      ];
+      MemoryMax = "4G";
+      OOMPolicy = "continue";
+      PrivateDevices = true;
+    };
   };
 
   systemd.slices."user-${toString config.users.users.hermes.uid}".sliceConfig.MemoryMax = "4G";
