@@ -125,6 +125,7 @@ in
             enable = true;
             showWarning = false;
           };
+          richMagnetLinks.enable = true;
           searchFix.enable = true;
           sedEnhanced.enable = true;
           serverInfo.enable = true;
