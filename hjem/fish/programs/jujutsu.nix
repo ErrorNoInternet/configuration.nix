@@ -64,6 +64,7 @@
       jS = "jj split";
       js- = "jj show @-";
       js-- = "jj show @--";
+      js--- = "jj show @---";
       jsq = "jj squash";
       jsqI = "jj squash --ignore-immutable";
       jsqi = "jj squash -i";
