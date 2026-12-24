@@ -16,6 +16,7 @@
       ./chawan.nix
       ./clang-format.nix
       ./cursor.nix
+      ./dash.nix
       ./direnv.nix
       ./eilmeldung.nix
       ./environment.nix
@@ -51,6 +52,7 @@
       ./vimiv.nix
       ./xdg.nix
       ./zoxide.nix
+      inputs.dash.hjemModules.default
       inputs.hjem-rum.hjemModules.default
       inputs.noctalia.hjemModules.default
     ];

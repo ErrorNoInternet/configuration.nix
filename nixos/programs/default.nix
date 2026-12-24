@@ -20,6 +20,7 @@ in
   imports = [
     ./aerc.nix
     ./btop.nix
+    ./dash.nix
     ./discord.nix
     ./htop.nix
     ./irssi.nix

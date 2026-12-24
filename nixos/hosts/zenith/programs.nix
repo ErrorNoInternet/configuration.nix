@@ -93,6 +93,8 @@
       tunMode = true;
     };
 
+    dash.enable = true;
+
     irssi.enable = true;
 
     wireshark = {

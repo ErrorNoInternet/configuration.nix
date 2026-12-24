@@ -39,6 +39,26 @@
         "type": "github"
       }
     },
+    "dash": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798143953,
+        "narHash": "sha256-3NRwv4fsGBz7FTdqrcxCpclzIAFI4uVG40amXIvrOis=",
+        "owner": "ErrorNoInternet",
+        "repo": "dash",
+        "rev": "6b53c17bf594ee3dd202e868ca3f5a4ef115289e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ErrorNoInternet",
+        "repo": "dash",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -657,6 +677,7 @@
       "inputs": {
         "agenix": "agenix",
         "base16": "base16",
+        "dash": "dash",
         "disko": "disko",
         "fenix": "fenix",
         "flake-parts": "flake-parts",

@@ -17,6 +17,9 @@ in
     zenith
     scout
   ];
+  "dash.age".publicKeys = [
+    zenith
+  ];
   "ddns.age".publicKeys = systems;
   "freshrss.age".publicKeys = [
     zenith
