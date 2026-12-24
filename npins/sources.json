@@ -146,6 +146,22 @@
       "url": "https://github.com/ColinIanKing/pagein/archive/019c3030e702fe7d4c45479663486ccad2b1b6af.tar.gz",
       "hash": "sha256-+rT+up8b8oEpj2KmJUIJ0BW8bRonmnPSzH7HRd/M2Jk="
     },
+    "pirc": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "pirc-dev",
+        "repo": "pirc"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v0.7.0",
+      "revision": "57ef0262e079acac6098808a3a510921a83880d3",
+      "url": "https://api.github.com/repos/pirc-dev/pirc/tarball/refs/tags/v0.7.0",
+      "hash": "sha256-QbTLj7fApKekS66Y22faoRkMZzBiSsKGRaM++iwxD/s="
+    },
     "scripts.irssi.org": {
       "type": "Git",
       "repository": {

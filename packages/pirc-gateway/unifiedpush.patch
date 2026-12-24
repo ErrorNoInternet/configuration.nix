@@ -1,0 +1,232 @@
+diff --git a/relay/cmd/pirc-gateway/main.go b/relay/cmd/pirc-gateway/main.go
+index 6a4eb0d57d..f9159d0684 100644
+--- a/relay/cmd/pirc-gateway/main.go
++++ b/relay/cmd/pirc-gateway/main.go
+@@ -83,6 +83,7 @@ func serve(args []string) error {
+ 	apnsSandboxKeyID := fs.String("apns-sandbox-key-id", env("PIRC_GATEWAY_APNS_SANDBOX_KEY_ID", ""), "the sandbox .p8 key's ID (PIRC_GATEWAY_APNS_SANDBOX_KEY_ID)")
+ 	apnsTeam := fs.String("apns-team-id", env("PIRC_GATEWAY_APNS_TEAM_ID", ""), "the Apple developer team's ID (PIRC_GATEWAY_APNS_TEAM_ID)")
+ 	fcmFile := fs.String("fcm-credentials-file", env("PIRC_GATEWAY_FCM_CREDENTIALS_FILE", ""), "the Firebase service account's JSON key; no FCM when empty (PIRC_GATEWAY_FCM_CREDENTIALS_FILE)")
++	unifiedPush := fs.String("unifiedpush-servers", env("PIRC_GATEWAY_UNIFIEDPUSH_SERVERS", ""), "comma-separated origins of the UnifiedPush servers sent to, such as https://ntfy.sh; none when empty (PIRC_GATEWAY_UNIFIEDPUSH_SERVERS)")
+ 	metricsAddr := fs.String("metrics-addr", env("PIRC_GATEWAY_METRICS_ADDR", ""), "host:port to serve today's counts of relays and phones at /metrics, plain HTTP; none when empty (PIRC_GATEWAY_METRICS_ADDR)")
+ 	proxyList := fs.String("trusted-proxies", env("PIRC_GATEWAY_TRUSTED_PROXIES", ""), "comma-separated addresses or CIDR prefixes of proxies whose X-Forwarded-For is believed (PIRC_GATEWAY_TRUSTED_PROXIES)")
+ 	fs.Parse(args)
+@@ -151,14 +152,19 @@ func serve(args []string) error {
+ 		f.Client = client
+ 		cfg.FCM = f
+ 	}
++	if *unifiedPush != "" {
++		if cfg.UnifiedPush, err = gateway.NewUnifiedPushSender(strings.Split(*unifiedPush, ",")); err != nil {
++			return err
++		}
++	}
+ 	g, err := gateway.New(cfg)
+ 	if err != nil {
+ 		return err
+ 	}
+-	if cfg.APNs == nil && cfg.APNsSandbox == nil && cfg.FCM == nil {
+-		log.Warn("no push service: every wake answers 503 until APNs or FCM credentials are given")
++	if cfg.APNs == nil && cfg.APNsSandbox == nil && cfg.FCM == nil && cfg.UnifiedPush == nil {
++		log.Warn("no push service: every wake answers 503 until APNs or FCM credentials or UnifiedPush servers are given")
+ 	}
+-	log.Info("serving", "listen", *listen, "apns", cfg.APNs != nil, "apns_sandbox", cfg.APNsSandbox != nil, "fcm", cfg.FCM != nil, "apps", cfg.Apps, "version", version)
++	log.Info("serving", "listen", *listen, "apns", cfg.APNs != nil, "apns_sandbox", cfg.APNsSandbox != nil, "fcm", cfg.FCM != nil, "unifiedpush", *unifiedPush, "apps", cfg.Apps, "version", version)
+ 
+ 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+ 	defer stop()
+diff --git a/relay/internal/gateway/gateway.go b/relay/internal/gateway/gateway.go
+index db607ae97e..4e2a193c44 100644
+--- a/relay/internal/gateway/gateway.go
++++ b/relay/internal/gateway/gateway.go
+@@ -29,6 +29,7 @@ type Config struct {
+ 	// production tokens and APNsSandbox for development ones: Apple's
+ 	// keys limited to an app's topic serve one environment each.
+ 	APNs, APNsSandbox, FCM Sender
++	UnifiedPush            *UnifiedPushSender
+ 	// The apps it serves, by bundle ID or package name.
+ 	Apps []string
+ 	// Proxies whose X-Forwarded-For is believed.
+@@ -193,6 +194,10 @@ func (g *Gateway) sender(t Target) Sender {
+ 		return g.cfg.APNs
+ 	case FCM:
+ 		return g.cfg.FCM
++	case UnifiedPush:
++		if g.cfg.UnifiedPush != nil {
++			return g.cfg.UnifiedPush
++		}
+ 	}
+ 	return nil
+ }
+@@ -218,8 +223,15 @@ func (g *Gateway) check(t Target) string {
+ 		if t.Environment != "" {
+ 			return "environment is for APNs only"
+ 		}
++	case UnifiedPush:
++		if g.cfg.UnifiedPush != nil && !g.cfg.UnifiedPush.serves(t.Token) {
++			return "this gateway does not send to that UnifiedPush server"
++		}
++		if t.Environment != "" {
++			return "environment is for APNs only"
++		}
+ 	default:
+-		return "platform is apns or fcm"
++		return "platform is apns, fcm or unifiedpush"
+ 	}
+ 	return ""
+ }
+diff --git a/relay/internal/gateway/handle.go b/relay/internal/gateway/handle.go
+index 23765b3cff..ace0ea12f7 100644
+--- a/relay/internal/gateway/handle.go
++++ b/relay/internal/gateway/handle.go
+@@ -26,6 +26,7 @@ type Target struct {
+ const (
+ 	APNs        = "apns"
+ 	FCM         = "fcm"
++	UnifiedPush = "unifiedpush"
+ 	Development = "development"
+ 	Production  = "production"
+ )
+diff --git a/relay/internal/gateway/unifiedpush.go b/relay/internal/gateway/unifiedpush.go
+new file mode 100644
+index 0000000000..39daac3db8
+--- /dev/null
++++ b/relay/internal/gateway/unifiedpush.go
+@@ -0,0 +1,76 @@ type UnifiedPushSender struct {
++package gateway
++
++import (
++	"context"
++	"fmt"
++	"io"
++	"net/http"
++	"net/url"
++	"strings"
++)
++
++type UnifiedPushSender struct {
++	Client  *http.Client
++	Servers []string
++}
++
++func NewUnifiedPushSender(servers []string) (*UnifiedPushSender, error) {
++	for _, s := range servers {
++		u, err := url.Parse(s)
++		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" || s != u.Scheme+"://"+u.Host {
++			return nil, fmt.Errorf("UnifiedPush server %q: an origin is needed, such as https://ntfy.sh", s)
++		}
++	}
++	return &UnifiedPushSender{
++		Client: &http.Client{
++			Timeout:       wakeTimeout,
++			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
++		},
++		Servers: servers,
++	}, nil
++}
++
++func (s *UnifiedPushSender) serves(endpoint string) bool {
++	u, err := url.Parse(endpoint)
++	if err != nil || u.User != nil || strings.Trim(u.Path, "/") == "" {
++		return false
++	}
++	for _, server := range s.Servers {
++		if u.Scheme+"://"+u.Host == server {
++			return true
++		}
++	}
++	return false
++}
++
++func (s *UnifiedPushSender) Send(ctx context.Context, t Target) error {
++	if !s.serves(t.Token) {
++		return errGone
++	}
++	req, err := http.NewRequestWithContext(ctx, http.MethodPost, t.Token, strings.NewReader("wake"))
++	if err != nil {
++		return err
++	}
++	req.Header.Set("ttl", "86400")
++	req.Header.Set("urgency", "high")
++	resp, err := s.Client.Do(req)
++	if err != nil {
++		return fmt.Errorf("the UnifiedPush server cannot be reached: %w", withoutURL(err))
++	}
++	defer resp.Body.Close()
++	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
++	switch {
++	case resp.StatusCode >= 200 && resp.StatusCode <= 299:
++		return nil
++	case resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusGone:
++		return errGone
++	}
++	return fmt.Errorf("the UnifiedPush server answered %d", resp.StatusCode)
++}
++
++func withoutURL(err error) error {
++	if e, ok := err.(*url.Error); ok {
++		return e.Err
++	}
++	return err
++}
+diff --git a/relay/internal/gateway/unifiedpush_test.go b/relay/internal/gateway/unifiedpush_test.go
+new file mode 100644
+index 0000000000..5fd0843b78
+--- /dev/null
++++ b/relay/internal/gateway/unifiedpush_test.go
+@@ -0,0 +1,57 @@ func TestUnifiedPush(t *testing.T) {
++package gateway
++
++import (
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++)
++
++func TestUnifiedPush(t *testing.T) {
++	var path, body string
++	status := http.StatusOK
++	push := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		b, _ := io.ReadAll(r.Body)
++		path, body = r.URL.String(), string(b)
++		w.WriteHeader(status)
++	}))
++	defer push.Close()
++	sender, err := NewUnifiedPushSender([]string{push.URL})
++	if err != nil {
++		t.Fatal(err)
++	}
++	g, err := New(Config{Sealer: sealer(t), UnifiedPush: sender, Apps: []string{"dev.pirc.app"}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	server := httptest.NewServer(g.Handler())
++	defer server.Close()
++	a := &api{srv: server, t: t}
++
++	token := func(endpoint string) map[string]string {
++		return map[string]string{"platform": UnifiedPush, "token": endpoint, "app": "dev.pirc.app"}
++	}
++	for _, bad := range []string{"", "https://elsewhere.example/upabc", push.URL, push.URL + "/", push.URL + ".evil.example/upabc", "http://user@" + push.URL[len("http://"):] + "/upabc"} {
++		if st, _, _ := a.post("/v1/register", token(bad)); st != http.StatusBadRequest {
++			t.Errorf("%q registered: %d", bad, st)
++		}
++	}
++	handle := a.register(token(push.URL + "/upabc?up=1"))
++	for _, c := range []struct{ push, wake int }{
++		{http.StatusOK, http.StatusOK},
++		{http.StatusInsufficientStorage, http.StatusBadGateway},
++		{http.StatusFound, http.StatusBadGateway},
++		{http.StatusGone, http.StatusGone},
++	} {
++		status = c.push
++		if st, _, _ := a.post("/v1/wake", map[string]string{"handle": handle}); st != c.wake {
++			t.Errorf("push server's %d: wake answered %d, not %d", c.push, st, c.wake)
++		}
++	}
++	if path != "/upabc?up=1" || body != "wake" {
++		t.Errorf("sent %q to %q", body, path)
++	}
++	if _, err := NewUnifiedPushSender([]string{"https://ntfy.sh/topic"}); err == nil {
++		t.Error("a server with a path taken")
++	}
++}

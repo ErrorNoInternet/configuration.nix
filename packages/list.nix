@@ -6,6 +6,7 @@
   ./kitty
   ./neovim
   ./pagein
+  ./pirc-gateway
   ./savehw
   ./scratchpad
   ./sunshine

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, self', ... }:
 let
   version = "0.7.0";
 
@@ -21,10 +21,18 @@ let
     mkdir -p $out
     tar -xzf ${webSrc} --strip-components=1 -C $out
   '';
+
+  gateway = "${self'.packages.pirc-gateway}/bin/pirc-gateway";
 in
 {
   environment = {
     persistence."/persist".directories = [
+      {
+        directory = "/var/lib/pirc-gateway";
+        user = "pirc-gateway";
+        group = "pirc-gateway";
+        mode = "0700";
+      }
       {
         directory = "/var/lib/pirc-relay";
         user = "pirc-relay";
@@ -59,11 +67,18 @@ in
 
   users = {
     groups = {
+      pirc-gateway = { };
       pirc-relay = { };
       pirc-web = { };
     };
 
     users = {
+      pirc-gateway = {
+        isSystemUser = true;
+        group = "pirc-gateway";
+        home = "/var/lib/pirc-gateway";
+      };
+
       pirc-relay = {
         isSystemUser = true;
         group = "pirc-relay";
@@ -79,6 +94,62 @@ in
   };
 
   systemd.services = {
+    pirc-gateway = {
+      description = "PiRC push gateway";
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+
+      environment = {
+        PIRC_GATEWAY_KEY_FILE = "/var/lib/pirc-gateway/key";
+        PIRC_GATEWAY_LISTEN = "127.0.0.1:8444";
+        PIRC_GATEWAY_TRUSTED_PROXIES = "127.0.0.1";
+        PIRC_GATEWAY_UNIFIEDPUSH_SERVERS = "https://ntfy.sh";
+      };
+
+      preStart = ''
+        test -s "$PIRC_GATEWAY_KEY_FILE" || ${gateway} genkey > "$PIRC_GATEWAY_KEY_FILE"
+      '';
+
+      serviceConfig = {
+        Type = "simple";
+        User = "pirc-gateway";
+        Group = "pirc-gateway";
+        ExecStart = "${gateway} serve";
+        Restart = "on-failure";
+        RestartSec = 5;
+        StateDirectory = "pirc-gateway";
+        StateDirectoryMode = "0700";
+
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = "";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectKernelLogs = true;
+        ProtectControlGroups = true;
+        ProtectClock = true;
+        ProtectHostname = true;
+        ProtectProc = "invisible";
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        LockPersonality = true;
+        MemoryDenyWriteExecute = true;
+        SystemCallArchitectures = "native";
+        SystemCallFilter = [ "@system-service" ];
+        UMask = "0077";
+      };
+    };
+
     pirc-relay = {
       description = "PiRC relay";
       wantedBy = [ "multi-user.target" ];
@@ -90,7 +161,7 @@ in
         PIRC_RELAY_LISTEN = "127.0.0.1:8443";
         PIRC_RELAY_PLAINTEXT = "true";
         PIRC_RELAY_TRUSTED_PROXIES = "127.0.0.1";
-        PIRC_RELAY_PUSH_GATEWAY = "https://push.pirc.dev";
+        PIRC_RELAY_PUSH_GATEWAY = "http://127.0.0.1:8444";
         PIRC_RELAY_URL = "wss://pirc.error.tuxcord.net";
       };
 
@@ -199,6 +270,8 @@ in
         proxyPass = "http://127.0.0.1:8443";
         proxyWebsockets = true;
       };
+
+      "/push/".proxyPass = "http://127.0.0.1:8444/";
 
       "/" = {
         proxyPass = "http://127.0.0.1:7402";
