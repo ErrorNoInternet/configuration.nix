@@ -7,6 +7,9 @@ let
     "errornointernet.tuxcord.net" = {
       ForwardAgent = "yes";
     };
+    "janus.error.tuxcord.net" = {
+      ForwardAgent = "yes";
+    };
     "scout.error.tuxcord.net" = {
       ForwardAgent = "yes";
     };

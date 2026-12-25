@@ -13,6 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - host: janus
+            attribute: toplevel
+            os: ubuntu-24.04-arm
+
           - host: moss
             attribute: toplevel
             os: ubuntu-24.04

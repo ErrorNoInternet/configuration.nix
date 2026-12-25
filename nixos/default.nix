@@ -30,6 +30,7 @@ let
 in
 {
   flake.nixosConfigurations = {
+    janus = mkSystem "janus" "aarch64-linux";
     moss = mkSystem "moss" "x86_64-linux";
     scout = mkSystem "scout" "x86_64-linux";
     zenith = mkSystem "zenith" "x86_64-linux";
