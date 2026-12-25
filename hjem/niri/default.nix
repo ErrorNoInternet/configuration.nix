@@ -43,6 +43,10 @@ in
 
       screenshot-path null
 
+      hotkey-overlay {
+          skip-at-startup
+      }
+
       cursor {
           xcursor-theme "${config.environment.sessionVariables.XCURSOR_THEME}"
           xcursor-size ${toString config.environment.sessionVariables.XCURSOR_SIZE}
