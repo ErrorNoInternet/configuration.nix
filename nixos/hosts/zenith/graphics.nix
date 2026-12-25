@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }:
+{
   hardware = {
     graphics = {
       enable = true;
@@ -11,6 +12,15 @@
 
     nvidia = {
       open = true;
+
+      package = config.boot.kernelPackages.nvidiaPackages.stable.overrideAttrs (old: {
+        passthru = old.passthru // {
+          open = old.passthru.open.overrideAttrs (old: {
+            # TODO: remove once https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542 is released
+            patches = (old.patches or [ ]) ++ [ ./nvidia-dma-mapping.patch ];
+          });
+        };
+      });
 
       powerManagement.enable = true;
 
