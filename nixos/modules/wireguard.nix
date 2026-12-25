@@ -19,6 +19,8 @@ in
     server = {
       enable = mkEnableOption "";
 
+      interface = mkOption { type = types.str; };
+
       privateKeyFile = mkOption {
         type = types.path;
         default = config.age.secrets.wireguard.path;
@@ -46,7 +48,7 @@ in
 
         interfaces.wg0 =
           let
-            interface = "wlan0";
+            inherit (cfg.server) interface;
           in
           {
             inherit (cfg.server) listenPort privateKeyFile;
