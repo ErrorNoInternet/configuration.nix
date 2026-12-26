@@ -2,6 +2,7 @@
   rum.programs.fish = {
     abbrs = {
       P = "pi";
+      pic = "pi -c";
       pie = "pi -e";
       pil = "pi list";
       pim = "pi --model";
