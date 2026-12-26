@@ -12,4 +12,5 @@
   ./sunshine
   ./tbw
   ./tmux
+  ./zmem
 ]

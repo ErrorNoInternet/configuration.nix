@@ -1,6 +1,5 @@
 {
   config,
-  inputs',
   inputs,
   lib,
   pkgs,
@@ -15,6 +14,8 @@ let
     inherit inputs self;
     schemeSlug = config.scheme.slug;
   };
+
+  zmem = pkgs.callPackage ../../packages/zmem { inherit inputs; };
 in
 {
   imports = [
@@ -75,6 +76,7 @@ in
   environment.systemPackages = with pkgs; [
     (lib.lowPrio gcc)
     _7zz
+    agenix
     atuin
     bat
     bc
@@ -110,10 +112,6 @@ in
     hdparm
     hwatch
     hydra-check
-    inputs'.agenix.packages.default
-    inputs'.disko.packages.default
-    inputs'.nix-alien.packages.default
-    inputs'.zmem.packages.default
     inxi
     iw
     jq
@@ -133,6 +131,7 @@ in
     neovim
     netwatch
     nh
+    nix-alien
     nix-output-monitor
     nix-tree
     nmap
@@ -179,5 +178,6 @@ in
     whois
     wol
     xfsprogs
+    zmem
   ];
 }

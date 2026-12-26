@@ -187,7 +187,13 @@ in
       };
     };
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs = {
+    config.allowUnfree = true;
+    overlays = [
+      inputs.agenix.overlays.default
+      inputs.nix-alien.overlays.default
+    ];
+  };
 
   system = {
     configurationRevision = self.rev or self.dirtyRev or null;
