@@ -36,12 +36,13 @@ in
 
     certs.${domainName} = {
       dnsProvider = "rfc2136";
-      dnsResolver = "tuxcord.net:53";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = config.age.secrets.ddns.path;
       extraDomainNames = [
         "*.${domainName}"
         "*.error.tuxcord.net"
         "error.tuxcord.net"
+        "errornointernet.dynv6.net"
       ];
     };
   };
