@@ -1,5 +1,5 @@
-{ inputs', ... }:
-inputs'.hyprwm-contrib.packages.scratchpad.overrideAttrs (old: {
+{ callPackage, inputs, ... }:
+(callPackage "${inputs.hyprwm-contrib}/scratchpad" { hyprland = null; }).overrideAttrs (old: {
   patches = (old.patches or [ ]) ++ [
     ./better-notifications.patch
     ./fix-grammar.patch

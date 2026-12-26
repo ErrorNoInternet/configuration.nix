@@ -1,4 +1,4 @@
-{ osConfig, ... }:
+{ osConfig, pkgs, ... }:
 let
   home = osConfig.hjem.users.error.directory;
   pictures = "${home}/media/pictures";
@@ -6,6 +6,7 @@ in
 {
   programs.noctalia = {
     inherit (osConfig.graphical) enable;
+    package = pkgs.noctalia;
     systemd.enable = true;
 
     settings = {

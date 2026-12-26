@@ -1,13 +1,14 @@
 {
   config,
-  inputs',
+  inputs,
   lib,
+  pkgs,
   ...
 }:
 let
   inherit (config.users.users.website) home;
   listenAddress = "127.0.0.1:80";
-  website = inputs'.website.packages.default;
+  website = pkgs.callPackage "${inputs.website}/package.nix" { };
 in
 {
   environment.persistence."/persist".directories = [

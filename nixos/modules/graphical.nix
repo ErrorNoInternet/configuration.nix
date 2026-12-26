@@ -1,8 +1,8 @@
 {
   config,
   lib,
+  packages,
   pkgs,
-  self',
   self,
   ...
 }:
@@ -26,7 +26,7 @@ in
           {
             packages = [
               colloid-icon-theme
-              self'.packages.kanagawa-gtk-theme
+              packages.kanagawa-gtk-theme
             ];
             iconName = "Colloid-Dark";
             name = "Kanagawa-Dark";
@@ -238,7 +238,7 @@ in
         quickshell
         ripdrag
         satty
-        self'.packages.gamma-control
+        packages.gamma-control
         slurp
         trash-cli
         vulkan-tools

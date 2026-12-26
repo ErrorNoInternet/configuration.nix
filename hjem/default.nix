@@ -1,7 +1,6 @@
 {
-  inputs',
   inputs,
-  self',
+  packages,
   self,
   ...
 }:
@@ -67,13 +66,6 @@
     };
 
     clobberByDefault = true;
-    specialArgs = {
-      inherit
-        inputs'
-        inputs
-        self'
-        self
-        ;
-    };
+    specialArgs = { inherit packages self; };
   };
 }

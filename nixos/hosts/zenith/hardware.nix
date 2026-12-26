@@ -1,7 +1,7 @@
 {
-  self',
-  pkgs,
   lib,
+  packages,
+  pkgs,
   ...
 }:
 let
@@ -35,7 +35,7 @@ in
 
       script = ''
         pkill -x gamma-control || true
-        ${self'.packages.gamma-control}/bin/gamma-control -c 0.4 -b 0.95 -g 1.5
+        ${packages.gamma-control}/bin/gamma-control -c 0.4 -b 0.95 -g 1.5
       '';
     };
   };

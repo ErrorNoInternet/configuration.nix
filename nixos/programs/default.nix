@@ -2,8 +2,8 @@
   config,
   inputs,
   lib,
+  packages,
   pkgs,
-  self',
   self,
   ...
 }:
@@ -14,8 +14,6 @@ let
     inherit inputs self;
     schemeSlug = config.scheme.slug;
   };
-
-  zmem = pkgs.callPackage ../../packages/zmem { inherit inputs; };
 in
 {
   imports = [
@@ -139,6 +137,10 @@ in
     nurl
     nvme-cli
     openssl
+    packages.btrfs-map-physical
+    packages.pagein
+    packages.tmux
+    packages.zmem
     parted
     patchelf
     pciutils
@@ -156,9 +158,6 @@ in
     ripgrep
     s-tui
     screen
-    self'.packages.btrfs-map-physical
-    self'.packages.pagein
-    self'.packages.tmux
     smartmontools
     smem
     socat
@@ -178,6 +177,5 @@ in
     whois
     wol
     xfsprogs
-    zmem
   ];
 }

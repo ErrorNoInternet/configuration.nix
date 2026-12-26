@@ -1,9 +1,14 @@
 {
-  inputs',
+  inputs,
+  packages,
   pkgs,
-  self',
   ...
 }:
+let
+  serein = pkgs.callPackage "${inputs.serein}/packaging/nix/package.nix" {
+    inherit (pkgs.rustPackages_1_100) rustPlatform;
+  };
+in
 {
   environment.persistence."/persist".directories = [
     "/var/lib/cups"
@@ -26,7 +31,7 @@
 
     sunshine = {
       enable = true;
-      package = self'.packages.sunshine;
+      package = packages.sunshine;
 
       capSysAdmin = true;
       openFirewall = true;
@@ -128,8 +133,6 @@
     gimp3-with-plugins
     iamb
     imhex
-    inputs'.pi.packages.default
-    inputs'.serein.packages.default
     intellij-idea
     libreoffice-stable
     llama-cpp-cuda
@@ -142,10 +145,12 @@
     obsidian
     opencode
     oxipng
+    packages.hecatectl
+    pi
     qbittorrent
     qpwgraph
     scrcpy
-    self'.packages.hecatectl
+    serein
     songrec
     sqlit-tui
     stress-ng

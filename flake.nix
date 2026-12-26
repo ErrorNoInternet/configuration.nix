@@ -103,10 +103,7 @@
 
     serein = {
       url = "github:ViceVerse-cz/Serein";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-      };
+      flake = false;
     };
 
     spicetify-nix = {
@@ -116,12 +113,12 @@
 
     website = {
       url = "github:ErrorNoInternet/website";
-      inputs.nixpkgs.follows = "nixpkgs";
+      flake = false;
     };
 
     zmem = {
       url = "github:xeome/Zmem";
-      inputs.nixpkgs.follows = "nixpkgs";
+      flake = false;
     };
   };
 

@@ -1,9 +1,8 @@
 {
   config,
-  inputs',
   lib,
+  packages,
   pkgs,
-  self',
   ...
 }:
 let
@@ -42,8 +41,8 @@ in
     };
 
     environment.systemPackages = [
-      inputs'.hyprwm-contrib.packages.grimblast
-      self'.packages.scratchpad
+      packages.scratchpad
+      pkgs.grimblast
     ];
   };
 }

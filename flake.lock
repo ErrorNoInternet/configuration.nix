@@ -734,14 +734,7 @@
       }
     },
     "serein": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
         "lastModified": 1796874239,
         "narHash": "sha256-C7kbZbUKWTLl0W84IGLMJ9z4NpKNa2T5cT/vkyDH7Ms=",
@@ -839,11 +832,7 @@
       }
     },
     "website": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
         "lastModified": 1797934563,
         "narHash": "sha256-US0FdfnovrmVryuMtCV3j/cv4Hm03Dka6CEzAh+W0Uc=",
@@ -859,11 +848,7 @@
       }
     },
     "zmem": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
         "lastModified": 1797000579,
         "narHash": "sha256-NVboHgvfov7sV13lb7hx+HcVeNQxVMXtvqvMjEuYP98=",

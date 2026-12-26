@@ -2,13 +2,13 @@
   config,
   lib,
   osConfig,
-  self',
+  packages,
   ...
 }:
 {
   rum.programs.kitty = {
     inherit (osConfig.graphical) enable;
-    package = self'.packages.kitty;
+    package = packages.kitty;
     integrations.fish.enable = config.rum.programs.fish.enable;
 
     settings =

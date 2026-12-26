@@ -39,6 +39,8 @@ in
     ./programs
   ];
 
+  _module.args.packages = import ../packages/all.nix { inherit inputs pkgs self; };
+
   age.secrets = {
     errorPassword.file = ../agenix/users/error.age;
     rootPassword.file = ../agenix/users/root.age;
@@ -191,7 +193,10 @@ in
     config.allowUnfree = true;
     overlays = [
       inputs.agenix.overlays.default
+      inputs.hyprwm-contrib.overlays.default
       inputs.nix-alien.overlays.default
+      inputs.noctalia.overlays.default
+      inputs.pi.overlays.default
     ];
   };
 

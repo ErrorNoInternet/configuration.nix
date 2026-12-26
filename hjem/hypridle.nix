@@ -1,7 +1,6 @@
 {
-  inputs',
-  osConfig,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -40,7 +39,7 @@
     wantedBy = [ "graphical-session.target" ];
     path = with pkgs; [
       hypridle
-      inputs'.noctalia.packages.default
+      noctalia
       osConfig.services.hardware.openrgb.package
     ];
     script = "hypridle";

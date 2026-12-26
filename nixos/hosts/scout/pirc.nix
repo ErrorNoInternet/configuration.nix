@@ -1,4 +1,4 @@
-{ pkgs, self', ... }:
+{ packages, pkgs, ... }:
 let
   version = "0.7.0";
 
@@ -22,7 +22,7 @@ let
     tar -xzf ${webSrc} --strip-components=1 -C $out
   '';
 
-  gateway = "${self'.packages.pirc-gateway}/bin/pirc-gateway";
+  gateway = "${packages.pirc-gateway}/bin/pirc-gateway";
 in
 {
   environment = {
