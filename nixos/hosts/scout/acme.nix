@@ -45,4 +45,18 @@ in
       ];
     };
   };
+
+  programs.ssh.knownHosts."janus.error.tuxcord.net".publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEg4Hmzo5GJjDId/D7AkUSNAlmSBLt8gd5QzUVaHoKBU";
+
+  systemd.services.push-certificate = {
+    startAt = "daily";
+    serviceConfig.Type = "oneshot";
+    path = [ pkgs.openssh ];
+
+    script = ''
+      ssh -i /etc/ssh/ssh_host_ed25519_key -o BatchMode=yes root@janus.error.tuxcord.net \
+        < ${config.security.acme.certs.${domainName}.directory}/full.pem
+    '';
+  };
 }
