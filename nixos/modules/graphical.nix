@@ -230,6 +230,7 @@ in
         mesa-demos
         nvtop
         osc
+        packages.gamma-control
         qalculate-gtk
         qt5.qtgraphicaleffects
         qt5.qtimageformats
@@ -238,10 +239,10 @@ in
         quickshell
         ripdrag
         satty
-        packages.gamma-control
         slurp
         trash-cli
         vulkan-tools
+        wdisplays
         wev
         wl-clipboard
         wl-mirror
