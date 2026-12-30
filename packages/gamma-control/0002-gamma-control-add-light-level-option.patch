@@ -1,0 +1,93 @@
+From 88587c4f681c1d9c8ec81ec2a546dce5ac7febd9 Mon Sep 17 00:00:00 2001
+From: ErrorNoInternet <errornointernet@envs.net>
+Date: Tue, 29 Dec 2026 23:29:17 -0500
+Subject: [PATCH] gamma-control: add light level option
+
+---
+ gamma-control.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/gamma-control.c b/gamma-control.c
+index 80e62d4..7facb9f 100644
+--- a/gamma-control.c
++++ b/gamma-control.c
+@@ -17,6 +17,7 @@ struct config {
+     double contrast;
+     double brightness;
+     double gamma;
++    double level;
+     struct str_vec output_names;
+ };
+ 
+@@ -127,7 +128,8 @@ static const struct zwlr_gamma_control_v1_listener gamma_control_listener = {
+ };
+ 
+ static void fill_gamma_table(uint16_t *table, uint32_t ramp_size,
+-                             double contrast, double brightness, double gamma) {
++                             double contrast, double brightness, double gamma,
++                             double level) {
+     uint16_t *r = table;
+     uint16_t *g = table + ramp_size;
+     uint16_t *b = table + 2 * ramp_size;
+@@ -139,7 +141,7 @@ static void fill_gamma_table(uint16_t *table, uint32_t ramp_size,
+         } else if (val < 0.0) {
+             val = 0.0;
+         }
+-        r[i] = g[i] = b[i] = (uint16_t)(UINT16_MAX * val);
++        r[i] = g[i] = b[i] = (uint16_t)(UINT16_MAX * val * level);
+     }
+ }
+ 
+@@ -166,7 +168,7 @@ static void output_set_whitepoint(struct output *output, struct config *cfg) {
+         return;
+     }
+     fill_gamma_table(output->table, output->ramp_size, cfg->contrast,
+-                     cfg->brightness, cfg->gamma);
++                     cfg->brightness, cfg->gamma, cfg->level);
+     lseek(output->table_fd, 0, SEEK_SET);
+     zwlr_gamma_control_v1_set_gamma(output->gamma_control, output->table_fd);
+ }
+@@ -359,19 +361,21 @@ static const char usage[] = "usage: gamma-control [options]\n"
+                             "  -o <output>  name of output to use\n"
+                             "  -c <value>   set contrast (default: 1)\n"
+                             "  -b <value>   set brightness (default: 1)\n"
+-                            "  -g <value>   set gamma (default: 1)\n";
++                            "  -g <value>   set gamma (default: 1)\n"
++                            "  -l <value>   set light level from 0 to 1 (default: 1)\n";
+ 
+ int main(int argc, char *argv[]) {
+     struct config config = {
+         .contrast = 1,
+         .brightness = 1,
+         .gamma = 1,
++        .level = 1,
+     };
+     str_vec_init(&config.output_names);
+ 
+     int ret = EXIT_FAILURE;
+     int opt;
+-    while ((opt = getopt(argc, argv, "ho:c:b:g:")) != -1) {
++    while ((opt = getopt(argc, argv, "ho:c:b:g:l:")) != -1) {
+         switch (opt) {
+         case 'o':
+             str_vec_push(&config.output_names, optarg);
+@@ -385,6 +389,16 @@ int main(int argc, char *argv[]) {
+         case 'g':
+             config.gamma = strtod(optarg, NULL);
+             break;
++        case 'l': {
++            char *end;
++            config.level = strtod(optarg, &end);
++            if (end == optarg || *end != '\0' ||
++                !(config.level >= 0 && config.level <= 1)) {
++                fprintf(stderr, "level must be between 0 and 1: %s\n", optarg);
++                return EXIT_FAILURE;
++            }
++            break;
++        }
+         case 'h':
+         default:
+             fprintf(stderr, usage);
+-- 
+2.56.1
+

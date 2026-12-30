@@ -13,6 +13,7 @@ stdenv.mkDerivation {
 
   patches = [
     ./0001-gamma-control-handle-outputs-better.patch
+    ./0002-gamma-control-add-light-level-option.patch
   ];
 
   nativeBuildInputs = with pkgs; [
