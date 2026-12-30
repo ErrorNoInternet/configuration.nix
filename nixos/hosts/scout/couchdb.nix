@@ -18,4 +18,6 @@
     enable = true;
     extraConfigFiles = [ config.age.secrets.couchdb.path ];
   };
+
+  systemd.services.couchdb.environment.ERL_ZFLAGS = "+sbwt none +sbwtdcpu none +sbwtdio none";
 }
