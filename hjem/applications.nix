@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, osConfig, ... }:
 let
   toDesktop =
     attrs:
@@ -8,6 +8,18 @@ let
 in
 {
   xdg.data.files = {
+    "applications/dash.desktop" = lib.mkIf osConfig.programs.dash.enable {
+      text = toDesktop {
+        Name = "dash";
+        Comment = "Launches the dash dashboard";
+        Keywords = "Dashboard;Monitor;News";
+        Categories = "System;Monitor";
+        Type = "Application";
+        Icon = "utilities-terminal";
+        Exec = "kitty --class dash dash";
+      };
+    };
+
     "applications/hyprpicker.desktop".text = toDesktop {
       Name = "hyprpicker";
       Comment = " A Wayland color picker";
