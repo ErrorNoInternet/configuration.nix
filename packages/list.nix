@@ -10,6 +10,7 @@
   ./savehw
   ./scratchpad
   ./sunshine
+  ./tally
   ./tbw
   ./tmux
   ./zmem

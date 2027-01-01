@@ -139,6 +139,7 @@ in
     openssl
     packages.btrfs-map-physical
     packages.pagein
+    packages.tally
     packages.tmux
     packages.zmem
     parted
