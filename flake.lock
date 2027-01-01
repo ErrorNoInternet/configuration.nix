@@ -757,11 +757,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796560972,
-        "narHash": "sha256-LokTTv30yifqcDvdtuiC1Y3G7qdryobqYB7eIG8qkp0=",
+        "lastModified": 1798370359,
+        "narHash": "sha256-DnCeyBbuHv7ZCcMPkFpJeelfpitqL5CHBZs81458b4w=",
         "owner": "tdortman",
         "repo": "spicetify-nix",
-        "rev": "8fdd01dea32994b1f717707b05affa42bd0ecc9f",
+        "rev": "72d0fd4f1e3d73f0338e817db03e5bdc62b29eaa",
         "type": "github"
       },
       "original": {
