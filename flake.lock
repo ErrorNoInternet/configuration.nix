@@ -850,11 +850,11 @@
     "zmem": {
       "flake": false,
       "locked": {
-        "lastModified": 1797000579,
-        "narHash": "sha256-NVboHgvfov7sV13lb7hx+HcVeNQxVMXtvqvMjEuYP98=",
+        "lastModified": 1798349284,
+        "narHash": "sha256-Pz3irgaqCV5H6mCl35f6tUaNpCg6tgl8g5E0sR7bdrU=",
         "owner": "xeome",
         "repo": "Zmem",
-        "rev": "cb6a3e4d591363c4f1899129f8adf3364decb089",
+        "rev": "fc3d77e967da2b31ee053939a9461f11b9bb31f7",
         "type": "github"
       },
       "original": {
