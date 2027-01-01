@@ -25,7 +25,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.8";
+      url = "github:NousResearch/hermes-agent/v2026.9.24";
       inputs = {
         flake-parts.follows = "flake-parts";
         home-manager.follows = "";
